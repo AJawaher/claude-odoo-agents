@@ -1,0 +1,104 @@
+1
+00:00:00,354 --> 00:00:04,852
+In this video, you will learn how to
+create a quotation for a customer,
+
+2
+00:00:04,852 --> 00:00:07,767
+add products, and confirm
+it as a sales order.
+
+3
+00:00:08,175 --> 00:00:11,583
+First, open the Sales
+app from the main menu.
+
+4
+00:00:13,054 --> 00:00:16,218
+Here you see all your
+quotations and sales orders.
+
+5
+00:00:16,629 --> 00:00:19,085
+Click New to start a new quotation.
+
+6
+00:00:21,552 --> 00:00:22,992
+Now choose the customer.
+
+7
+00:00:22,992 --> 00:00:27,973
+Type the first few letters of the name,
+then pick the right customer from the list.
+
+8
+00:00:30,226 --> 00:00:34,017
+Odoo fills in the customer's
+address and payment terms for you.
+
+9
+00:00:34,424 --> 00:00:36,005
+Next, add the products.
+
+10
+00:00:36,005 --> 00:00:40,543
+Click Add a product, search for
+the product, and set the quantity.
+
+11
+00:00:48,856 --> 00:00:52,136
+The unit price and the amount
+are filled in automatically.
+
+12
+00:00:52,539 --> 00:00:55,006
+Add a second product in the same way.
+
+13
+00:01:01,413 --> 00:01:04,043
+Then type the quantity the customer wants.
+
+14
+00:01:09,370 --> 00:01:12,453
+The total of the quotation
+is always kept up to date.
+
+15
+00:01:12,862 --> 00:01:16,869
+In the Other Info tab, you can write
+down the customer's own reference,
+
+16
+00:01:16,869 --> 00:01:19,126
+for example their purchase order number.
+
+17
+00:01:24,776 --> 00:01:27,675
+Now save the quotation
+with the cloud icon.
+
+18
+00:01:27,675 --> 00:01:29,630
+Odoo gives it its own number.
+
+19
+00:01:32,168 --> 00:01:34,786
+When the customer agrees, click Confirm.
+
+20
+00:01:38,042 --> 00:01:38,720
+That's it.
+
+21
+00:01:38,720 --> 00:01:41,839
+Your quotation is now a
+confirmed sales order.
+
+22
+00:01:43,377 --> 00:01:47,579
+To recap: open Sales, click
+New, choose the customer,
+
+23
+00:01:47,579 --> 00:01:50,512
+add your products, save, and confirm.

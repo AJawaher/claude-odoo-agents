@@ -1,0 +1,136 @@
+{
+  "voice": "en_US-lessac-medium",
+  "lengthScale": 1.05,
+  "generated": "2026-12-31T15:25:54.316Z",
+  "clips": [
+    {
+      "id": "intro",
+      "text": "In this video, you will learn how to create a quotation for a customer, add products, and confirm it as a sales order.",
+      "file": "01-intro.wav",
+      "hash": "3a182ce6f14a",
+      "sampleRate": 22050,
+      "durationMs": 7413
+    },
+    {
+      "id": "open-sales",
+      "text": "First, open the Sales app from the main menu.",
+      "file": "02-open-sales.wav",
+      "hash": "95d540254b39",
+      "sampleRate": 22050,
+      "durationMs": 3408
+    },
+    {
+      "id": "list",
+      "text": "Here you see all your quotations and sales orders.",
+      "file": "03-list.wav",
+      "hash": "81011dc0d23d",
+      "sampleRate": 22050,
+      "durationMs": 3164
+    },
+    {
+      "id": "new",
+      "text": "Click New to start a new quotation.",
+      "file": "04-new.wav",
+      "hash": "33d14de49687",
+      "sampleRate": 22050,
+      "durationMs": 2456
+    },
+    {
+      "id": "customer",
+      "text": "Now choose the customer. Type the first few letters of the name, then pick the right customer from the list.",
+      "file": "05-customer.wav",
+      "hash": "5c55b3747c5c",
+      "sampleRate": 22050,
+      "durationMs": 6421
+    },
+    {
+      "id": "customer-filled",
+      "text": "Odoo fills in the customer's address and payment terms for you.",
+      "file": "06-customer-filled.wav",
+      "hash": "ff7fcff0a3b1",
+      "sampleRate": 22050,
+      "durationMs": 3791
+    },
+    {
+      "id": "line1",
+      "text": "Next, add the products. Click Add a product, search for the product, and set the quantity.",
+      "file": "07-line1.wav",
+      "hash": "f82a16c9015c",
+      "sampleRate": 22050,
+      "durationMs": 6119
+    },
+    {
+      "id": "price",
+      "text": "The unit price and the amount are filled in automatically.",
+      "file": "08-price.wav",
+      "hash": "2ccda5766851",
+      "sampleRate": 22050,
+      "durationMs": 3280
+    },
+    {
+      "id": "line2",
+      "text": "Add a second product in the same way.",
+      "file": "09-line2.wav",
+      "hash": "219dd2e589de",
+      "sampleRate": 22050,
+      "durationMs": 2467
+    },
+    {
+      "id": "qty2",
+      "text": "Then type the quantity the customer wants.",
+      "file": "10-qty2.wav",
+      "hash": "449975cb1211",
+      "sampleRate": 22050,
+      "durationMs": 2630
+    },
+    {
+      "id": "total",
+      "text": "The total of the quotation is always kept up to date.",
+      "file": "11-total.wav",
+      "hash": "f88f8141ea92",
+      "sampleRate": 22050,
+      "durationMs": 3083
+    },
+    {
+      "id": "reference",
+      "text": "In the Other Info tab, you can write down the customer's own reference, for example their purchase order number.",
+      "file": "12-reference.wav",
+      "hash": "586d03d2416c",
+      "sampleRate": 22050,
+      "durationMs": 6264
+    },
+    {
+      "id": "save",
+      "text": "Now save the quotation with the cloud icon. Odoo gives it its own number.",
+      "file": "13-save.wav",
+      "hash": "26c5396966f4",
+      "sampleRate": 22050,
+      "durationMs": 4854
+    },
+    {
+      "id": "confirm",
+      "text": "When the customer agrees, click Confirm.",
+      "file": "14-confirm.wav",
+      "hash": "6de9d24366e9",
+      "sampleRate": 22050,
+      "durationMs": 2618
+    },
+    {
+      "id": "done",
+      "text": "That's it. Your quotation is now a confirmed sales order.",
+      "file": "15-done.wav",
+      "hash": "35a8f2dfe42e",
+      "sampleRate": 22050,
+      "durationMs": 3797
+    },
+    {
+      "id": "outro",
+      "text": "To recap: open Sales, click New, choose the customer, add your products, save, and confirm.",
+      "file": "16-outro.wav",
+      "hash": "97c8b8396f2f",
+      "sampleRate": 22050,
+      "durationMs": 7135
+    }
+  ],
+  "totalSpeechMs": 68900
+}

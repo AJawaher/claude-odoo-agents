@@ -1,0 +1,141 @@
+{
+  "lesson": "01-create-confirm-quotation",
+  "createdRef": "[TRAINING] Lesson 01 voice 2026-12-31 15:25",
+  "offsetMs": -252,
+  "wallClockMs": 111972,
+  "videoMs": 111720,
+  "mp4Ms": 111720,
+  "trackMs": 111720,
+  "srtCues": 23,
+  "totalSpeechMs": 68900,
+  "beats": [
+    {
+      "id": "intro",
+      "file": "01-intro.wav",
+      "text": "In this video, you will learn how to create a quotation for a customer, add products, and confirm it as a sales order.",
+      "startMs": 354,
+      "endMs": 7767,
+      "gapToNextMs": 408
+    },
+    {
+      "id": "open-sales",
+      "file": "02-open-sales.wav",
+      "text": "First, open the Sales app from the main menu.",
+      "startMs": 8175,
+      "endMs": 11583,
+      "gapToNextMs": 1471
+    },
+    {
+      "id": "list",
+      "file": "03-list.wav",
+      "text": "Here you see all your quotations and sales orders.",
+      "startMs": 13054,
+      "endMs": 16218,
+      "gapToNextMs": 411
+    },
+    {
+      "id": "new",
+      "file": "04-new.wav",
+      "text": "Click New to start a new quotation.",
+      "startMs": 16629,
+      "endMs": 19085,
+      "gapToNextMs": 2467
+    },
+    {
+      "id": "customer",
+      "file": "05-customer.wav",
+      "text": "Now choose the customer. Type the first few letters of the name, then pick the right customer from the list.",
+      "startMs": 21552,
+      "endMs": 27973,
+      "gapToNextMs": 2253
+    },
+    {
+      "id": "customer-filled",
+      "file": "06-customer-filled.wav",
+      "text": "Odoo fills in the customer's address and payment terms for you.",
+      "startMs": 30226,
+      "endMs": 34017,
+      "gapToNextMs": 407
+    },
+    {
+      "id": "line1",
+      "file": "07-line1.wav",
+      "text": "Next, add the products. Click Add a product, search for the product, and set the quantity.",
+      "startMs": 34424,
+      "endMs": 40543,
+      "gapToNextMs": 8313
+    },
+    {
+      "id": "price",
+      "file": "08-price.wav",
+      "text": "The unit price and the amount are filled in automatically.",
+      "startMs": 48856,
+      "endMs": 52136,
+      "gapToNextMs": 403
+    },
+    {
+      "id": "line2",
+      "file": "09-line2.wav",
+      "text": "Add a second product in the same way.",
+      "startMs": 52539,
+      "endMs": 55006,
+      "gapToNextMs": 6407
+    },
+    {
+      "id": "qty2",
+      "file": "10-qty2.wav",
+      "text": "Then type the quantity the customer wants.",
+      "startMs": 61413,
+      "endMs": 64043,
+      "gapToNextMs": 5327
+    },
+    {
+      "id": "total",
+      "file": "11-total.wav",
+      "text": "The total of the quotation is always kept up to date.",
+      "startMs": 69370,
+      "endMs": 72453,
+      "gapToNextMs": 409
+    },
+    {
+      "id": "reference",
+      "file": "12-reference.wav",
+      "text": "In the Other Info tab, you can write down the customer's own reference, for example their purchase order number.",
+      "startMs": 72862,
+      "endMs": 79126,
+      "gapToNextMs": 5650
+    },
+    {
+      "id": "save",
+      "file": "13-save.wav",
+      "text": "Now save the quotation with the cloud icon. Odoo gives it its own number.",
+      "startMs": 84776,
+      "endMs": 89630,
+      "gapToNextMs": 2538
+    },
+    {
+      "id": "confirm",
+      "file": "14-confirm.wav",
+      "text": "When the customer agrees, click Confirm.",
+      "startMs": 92168,
+      "endMs": 94786,
+      "gapToNextMs": 3256
+    },
+    {
+      "id": "done",
+      "file": "15-done.wav",
+      "text": "That's it. Your quotation is now a confirmed sales order.",
+      "startMs": 98042,
+      "endMs": 101839,
+      "gapToNextMs": 1538
+    },
+    {
+      "id": "outro",
+      "file": "16-outro.wav",
+      "text": "To recap: open Sales, click New, choose the customer, add your products, save, and confirm.",
+      "startMs": 103377,
+      "endMs": 110512,
+      "gapToNextMs": 1208
+    }
+  ]
+}

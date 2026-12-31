@@ -1,0 +1,180 @@
+{
+  "title": "Sales - User Guide",
+  "module": "Sales",
+  "subtitle": "Odoo 19.0 Community",
+  "version": "1.0",
+  "date": "2026-12-31",
+  "audience": "Sales staff (salespeople and sales assistants)",
+  "company": "YourCompany",
+  "sections": [
+    {
+      "heading": "Introduction", "level": 1,
+      "blocks": [
+        { "type": "para", "text": "The **Sales** app is where you prepare quotations for your customers, turn them into sales orders when the customer agrees, and follow them up until they are invoiced. Everything about a deal (customer, products, prices, terms and the conversation with the customer) is kept on one document." },
+        { "type": "para", "text": "This guide is for salespeople and sales assistants. It explains how to find your way around the app, how to create a quotation and confirm it, which fields matter on the quotation form, and how to analyse your sales." },
+        { "heading": "The sales flow", "level": 2 },
+        { "type": "para", "text": "A sales document moves through these steps. It keeps the same number (for example **S00027**) from start to finish." },
+        { "type": "bullets", "items": [
+          "**Quotation**: a draft offer. You can change it freely.",
+          "**Quotation Sent**: the quotation was emailed to the customer with **Send**.",
+          "**Sales Order**: the customer accepted and you clicked **Confirm**. The order is now binding.",
+          "**Invoice**: the sales order is invoiced with **Create Invoice** (handled in the invoicing procedure, not covered in this guide)."
+        ] },
+        { "type": "note", "kind": "tip", "text": "In the screenshots, **red** boxes and numbers show what you click or fill in, and the numbers match the numbered steps. **Blue** boxes and numbers point at information to look at." }
+      ]
+    },
+    {
+      "heading": "Access and roles", "level": 1,
+      "blocks": [
+        { "type": "para", "text": "What you can see and do in the Sales app depends on the access level your administrator gave you (in **Settings › Users**, section **Sales**). There are three levels; each one includes the rights of the level above it." },
+        { "type": "table", "columns": ["Access level", "What you can do"], "widths": [2.0, 4.27], "rows": [
+          ["User: Own Documents Only", "Create and edit quotations and sales orders. You only see the documents where you are the salesperson, plus documents that have no salesperson."],
+          ["User: All Documents", "Same as above, but you see the quotations and sales orders of every salesperson."],
+          ["Administrator", "Everything above, plus the **Configuration** menu (settings, sales teams, quotation templates, products) and the **Reporting** menu."]
+        ] },
+        { "type": "note", "kind": "prerequisite", "text": "The **Reporting** and **Configuration** menus are only visible to Sales administrators. If you need a report and do not see the menu, ask your administrator." }
+      ]
+    },
+    {
+      "heading": "Navigating the Sales app", "level": 1,
+      "blocks": [
+        { "type": "para", "text": "Open the app from the home screen by clicking the **Sales** icon. The app opens on your list of quotations (**Sales › Orders › Quotations**)." },
+        { "type": "image", "file": "screenshots/03-navigation-01-sales-app.png", "caption": "The Sales app: menu bar (1), Orders menu (2), New button (3), search bar (4) and view switcher (5)", "width": 6.0 },
+        { "type": "table", "columns": ["Menu", "Use it to"], "widths": [2.0, 4.27], "rows": [
+          ["Orders › Quotations", "See and create quotations. By default the list is filtered on **My Quotations**."],
+          ["Orders › Orders", "See confirmed sales orders."],
+          ["Orders › Sales Teams", "See the sales teams and their pipeline (administrators)."],
+          ["Orders › Customers", "Find or create customers."],
+          ["To Invoice › Orders to Invoice", "List the sales orders that still have something to invoice."],
+          ["To Invoice › Orders to Upsell", "List the orders where the customer received more than was ordered, so you can offer an upsell."],
+          ["Products › Products", "Browse the products you sell, with their prices."],
+          ["Reporting › Sales / Salespersons / Products / Customers", "Analyse sales (administrators, see section 7)."],
+          ["Configuration", "Settings, sales teams, quotation templates, tags and product setup (administrators)."]
+        ] },
+        { "type": "para", "text": "The **search bar** (4) filters the list: type a customer or a number and press Enter, or open the small arrow on its right for predefined filters and groupings. Click the **x** on a filter (for example **My Quotations**) to remove it. The **view switcher** (5) shows the same records as a list, kanban, map, calendar, pivot table, graph or activity view." }
+      ]
+    },
+    {
+      "heading": "Create a quotation", "level": 1,
+      "blocks": [
+        { "type": "para", "text": "A quotation is the offer you make to a customer. Create one as soon as the customer asks for a price: it records what you offered, and it becomes the sales order once the customer agrees, so nothing has to be typed twice." },
+        { "type": "note", "kind": "prerequisite", "text": "The customer and the products must exist. You can create a missing customer directly from the **Customer** field (**Create** or **Create and edit...**)." },
+        { "type": "steps", "items": [
+          "Open **Sales › Orders › Quotations**.",
+          "Click **New** (1). An empty quotation opens, numbered **New** until you save it."
+        ] },
+        { "type": "image", "file": "screenshots/04-quotation-01-new.png", "caption": "The New button on the Quotations list", "width": 6.0 },
+        { "type": "steps", "continue": true, "items": [
+          "In **Customer** (2), type a few letters of the customer's name and select the customer in the list. If the company has contacts, they appear below it; choose the company itself unless the offer is for one contact."
+        ] },
+        { "type": "image", "file": "screenshots/04-quotation-02-customer.png", "caption": "Selecting the customer", "width": 4.8 },
+        { "type": "para", "text": "Odoo now fills in the customer's address, **Payment Terms** and other defaults from the customer record. Check the **Expiration** date and the **Payment Terms** (blue boxes) and change them if needed." },
+        { "type": "steps", "continue": true, "items": [
+          "In the **Order Lines** tab, click **Add a product** (3).",
+          "In the new line, type part of the product name and select the product (4). The description, **Unit Price** and **Taxes** are filled in automatically.",
+          "Set the **Quantity** (5). The line **Amount** and the totals at the bottom (blue box) are updated straight away.",
+          "Repeat steps 4 to 6 for each product. Use **Add a section** or **Add a note** to structure long quotations."
+        ] },
+        { "type": "image", "file": "screenshots/04-quotation-03-lines.png", "caption": "Adding products, with the expiration, payment terms and totals filled in", "width": 4.6 },
+        { "type": "steps", "continue": true, "items": [
+          "Open the **Other Info** tab and type the customer's own reference, for example their purchase order number, in **Customer Reference** (6). Check that the **Salesperson** (blue box) is correct.",
+          "Click the **Save** icon (7), the cloud next to the document name."
+        ] },
+        { "type": "image", "file": "screenshots/04-quotation-04-other-info.png", "caption": "The Other Info tab: Customer Reference and Save", "width": 3.8 },
+        { "type": "para", "text": "**Result:** the quotation gets its number (1), for example **S00027**, and its status is **Quotation** (2). It appears in the Quotations list." },
+        { "type": "image", "file": "screenshots/04-quotation-05-saved.png", "caption": "The saved quotation and the buttons to share it", "width": 4.6 },
+        { "heading": "Share the quotation with the customer", "level": 2 },
+        { "type": "para", "text": "When the quotation is ready, use one of these buttons:" },
+        { "type": "bullets", "items": [
+          "**Send** (3) opens an email to the customer with the quotation attached as a PDF and a link to view it online. When you send it, the status changes to **Quotation Sent**.",
+          "**Print** (4) downloads the quotation as a PDF, for example to hand it over in person.",
+          "**Preview** (5) shows the quotation as the customer sees it in their online portal, where they can sign and pay if **Online signature** or **Online payment** is enabled."
+        ] },
+        { "type": "note", "kind": "warning", "text": "**Send** emails the real customer address of the record. Always check the recipients and the attachment in the email window before clicking **Send** in that window." }
+      ]
+    },
+    {
+      "heading": "Confirm a quotation into a sales order", "level": 1,
+      "blocks": [
+        { "type": "para", "text": "Confirm the quotation when the customer accepts it. Confirming turns it into a sales order: the agreed products, quantities and prices are fixed, and the order can be delivered and invoiced." },
+        { "type": "note", "kind": "prerequisite", "text": "The customer has accepted the offer (by email, by phone, or by signing it online). If the customer signs (and pays, when online payment is requested) through the online quotation, Odoo confirms the order automatically and you can skip this procedure." },
+        { "type": "steps", "items": [
+          "Open the quotation from **Sales › Orders › Quotations** (search for its number or the customer).",
+          "Check the order lines, the totals and the **Customer Reference** one last time.",
+          "Click **Confirm** (1)."
+        ] },
+        { "type": "image", "file": "screenshots/05-confirm-01-button.png", "caption": "The Confirm button on a quotation", "width": 4.6 },
+        { "type": "para", "text": "**Result:** the status changes to **Sales Order** (1). The **Expiration** date is replaced by the **Order Date** (the confirmation date), the order lines show the **Delivered** and **Invoiced** quantities, and the **Create Invoice** button (2) appears. The order now also appears in **Sales › Orders › Orders** and, once there is something to invoice, in **To Invoice › Orders to Invoice**." },
+        { "type": "image", "file": "screenshots/05-confirm-02-sales-order.png", "caption": "The confirmed sales order", "width": 4.6 },
+        { "type": "note", "kind": "warning", "text": "A confirmed sales order is a commitment to the customer. To undo it, click **Cancel**: the order is cancelled (it is not deleted) and can be set back to quotation afterwards. Orders that are already delivered or invoiced must be corrected with a return or a credit note instead." }
+      ]
+    },
+    {
+      "heading": "Field reference: the quotation form", "level": 1,
+      "blocks": [
+        { "type": "para", "text": "The table lists the fields you use most on a quotation. Fields marked **Yes** must be filled in before you can save. The descriptions come from the help texts shown in Odoo when you hover over the small question mark next to a field label." },
+        { "type": "table", "columns": ["Field", "Description", "Required", "Example"], "widths": [1.35, 2.72, 1.0, 1.2], "rows": [
+          ["Customer", "The company or person you make the offer to. Their address, payment terms and pricelist are used as defaults.", "Yes", "Azure Interior"],
+          ["Quotation Template", "Prefills the quotation with standard products, an expiration delay and terms.", "No", "Standard offer"],
+          ["Expiration", "Validity of the order, after that you will not be able to sign and pay the quotation.", "No", "Jan 30, 2027"],
+          ["Payment Terms", "When the customer must pay. Taken from the customer by default.", "No", "End of Following Month"],
+          ["Order Date", "Creation date of draft and sent orders; confirmation date of confirmed orders.", "Yes (automatic)", "Dec 31, 2026"],
+          ["Order Lines: Product, Quantity, Unit Price, Taxes", "What you sell, how many, at what price, and the taxes applied. The amount and totals are computed.", "At least one line to confirm", "Desk Organizer, 5, 5.10"],
+          ["Salesperson", "The person responsible for the deal. Defaults to you.", "No", "Mitchell Admin"],
+          ["Sales Team", "The team the order is reported under.", "No", "Sales"],
+          ["Online signature", "Request an online signature from the customer to confirm the order.", "No", "Ticked"],
+          ["Online payment", "Request an online payment from the customer to confirm the order. The percentage is the amount needed that must be paid by the customer to confirm the order.", "No", "Ticked, 100 %"],
+          ["Customer Reference", "The customer's own reference for this order, such as their purchase order number.", "No", "PO-1001"],
+          ["Tags", "Labels to classify and filter orders.", "No", "Trade fair"],
+          ["Fiscal Position", "Used to adapt taxes and accounts for particular customers or orders. The default value comes from the customer.", "No", "Domestic"],
+          ["Delivery Date", "The delivery date promised to the customer. If set, the delivery order is scheduled based on this date rather than product lead times.", "No", "Jan 15, 2027"],
+          ["Source Document", "Reference of the document that generated this sales order request.", "No", "Website lead"],
+          ["Terms and conditions", "Text printed at the bottom of the quotation. Defaults to the company's terms.", "No", "Standard terms"]
+        ] }
+      ]
+    },
+    {
+      "heading": "Reports: Sales Analysis", "level": 1,
+      "blocks": [
+        { "type": "para", "text": "The Sales Analysis report answers questions such as \"how much did each salesperson sell this year?\" or \"which products sell best?\". It is available to Sales administrators in **Sales › Reporting › Sales**." },
+        { "type": "para", "text": "By default the report shows a graph of the quantity ordered for confirmed **Sales Orders** over the **Last 365 Days**. To get a table of revenue per salesperson:" },
+        { "type": "steps", "items": [
+          "Open **Sales › Reporting › Sales**.",
+          "Click the arrow at the right of the search bar (1) and, under **Group By**, choose **Salesperson**. The grouping appears in the search bar (2).",
+          "Click the **pivot** icon in the view switcher (3) to see the figures as a table.",
+          "Open **Measures** (4), tick **Total** and untick **Qty Ordered**."
+        ] },
+        { "type": "image", "file": "screenshots/07-report-01-sales-analysis.png", "caption": "Sales Analysis as a pivot table: revenue per salesperson and sales team", "width": 6.0 },
+        { "type": "bullets", "items": [
+          "Click a **+** header in the pivot table to break a row or column down further (for example by product or by month).",
+          "Remove a filter by clicking its **x**; for example remove **Sales Orders** to include open quotations.",
+          "Use the download icon in the pivot toolbar to export the table to a spreadsheet (xlsx).",
+          "**Reporting › Salespersons**, **Products** and **Customers** open the same report already grouped that way."
+        ] }
+      ]
+    },
+    {
+      "heading": "Tips and FAQ", "level": 1,
+      "blocks": [
+        { "type": "faq", "q": "A yellow banner says \"this order might be a duplicate of S000xx\". What does it mean?", "a": "Another quotation or order (not cancelled) exists for the same customer with the same **Customer Reference**. Open the linked order to check that you are not offering the same thing twice. If it is a real duplicate, cancel one of them." },
+        { "type": "faq", "q": "I cannot find a quotation a colleague made.", "a": "The list is filtered on **My Quotations** by default. Remove that filter in the search bar. If you still cannot see it, your access level is **User: Own Documents Only**; ask your administrator." },
+        { "type": "faq", "q": "Can I delete a quotation?", "a": "Only quotations that are not confirmed (or that are cancelled) can be deleted: select them in the list and use **Actions › Delete**. A confirmed sales order must be cancelled first; keeping it cancelled is usually better, because it keeps the history." },
+        { "type": "faq", "q": "The customer wants a change after I confirmed the order.", "a": "You can still edit quantities and add lines on a confirmed order as long as it is not locked. For bigger changes, cancel the order, set it back to quotation, change it and confirm it again." },
+        { "type": "faq", "q": "How do I send a reminder before the quotation expires?", "a": "Use the **Activity** button in the chatter on the right of the quotation to schedule a call or email reminder for yourself a few days before the **Expiration** date." }
+      ]
+    },
+    {
+      "heading": "Glossary", "level": 1,
+      "blocks": [
+        { "type": "table", "columns": ["Term", "Meaning"], "widths": [1.8, 4.47], "rows": [
+          ["Quotation", "An offer to a customer that is not yet accepted. Status Quotation or Quotation Sent."],
+          ["Sales order", "A quotation the customer accepted and you confirmed. Status Sales Order."],
+          ["Customer Reference", "The customer's own number for the order, usually their purchase order number."],
+          ["Chatter", "The panel on the right of a document with the messages, notes and scheduled activities."],
+          ["Pivot view", "A table view that sums figures by the groupings you choose."],
+          ["Customer portal", "The website where customers view, sign and pay their quotations online."]
+        ] }
+      ]
+    }
+  ]
+}

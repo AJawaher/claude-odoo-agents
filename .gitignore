@@ -1,0 +1,16 @@
+node_modules/
+.piper/
+.tmp/
+**/.tmp/
+*.state.json
+.state.json
+state.json
+*.log
+.env
+# raw recordings and intermediate audio (only the final MP4/SRT are kept)
+*.webm
+*.wav
+**/_work/
+preview.html
+# Office lock files
+~$*
