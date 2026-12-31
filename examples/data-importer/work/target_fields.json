@@ -1,0 +1,6579 @@
+{
+ "res.partner": {
+  "id": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "ID",
+   "type": "integer"
+  },
+  "display_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Display Name",
+   "type": "char"
+  },
+  "message_is_follower": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is Follower",
+   "type": "boolean"
+  },
+  "message_follower_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.followers",
+   "required": false,
+   "string": "Followers",
+   "type": "one2many"
+  },
+  "message_partner_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Followers (Partners)",
+   "type": "many2many"
+  },
+  "message_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.message",
+   "required": false,
+   "string": "Messages",
+   "type": "one2many"
+  },
+  "has_message": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Has Message",
+   "type": "boolean"
+  },
+  "message_needaction": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Action Needed",
+   "type": "boolean"
+  },
+  "message_needaction_counter": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Number of Actions",
+   "type": "integer"
+  },
+  "message_has_error": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Message Delivery error",
+   "type": "boolean"
+  },
+  "message_has_error_counter": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Number of errors",
+   "type": "integer"
+  },
+  "message_attachment_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Attachment Count",
+   "type": "integer"
+  },
+  "website_message_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.message",
+   "required": false,
+   "string": "Website Messages",
+   "type": "one2many"
+  },
+  "message_has_sms_error": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "SMS Delivery error",
+   "type": "boolean"
+  },
+  "email_normalized": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Normalized Email",
+   "type": "char"
+  },
+  "is_blacklisted": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Blacklist",
+   "type": "boolean"
+  },
+  "message_bounce": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Bounce",
+   "type": "integer"
+  },
+  "activity_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.activity",
+   "required": false,
+   "string": "Activities",
+   "type": "one2many"
+  },
+  "activity_state": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "selection": [
+    [
+     "overdue",
+     "Overdue"
+    ],
+    [
+     "today",
+     "Today"
+    ],
+    [
+     "planned",
+     "Planned"
+    ]
+   ],
+   "string": "Activity State",
+   "type": "selection"
+  },
+  "activity_user_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Responsible User",
+   "type": "many2one"
+  },
+  "activity_type_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.activity.type",
+   "required": false,
+   "string": "Next Activity Type",
+   "type": "many2one"
+  },
+  "activity_type_icon": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Activity Type Icon",
+   "type": "char"
+  },
+  "activity_date_deadline": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Next Activity Deadline",
+   "type": "date"
+  },
+  "my_activity_date_deadline": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "My Activity Deadline",
+   "type": "date"
+  },
+  "activity_summary": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Next Activity Summary",
+   "type": "char"
+  },
+  "activity_exception_decoration": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "selection": [
+    [
+     "warning",
+     "Alert"
+    ],
+    [
+     "danger",
+     "Error"
+    ]
+   ],
+   "string": "Activity Exception Decoration",
+   "type": "selection"
+  },
+  "activity_exception_icon": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Icon",
+   "type": "char"
+  },
+  "properties": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Properties",
+   "type": "properties"
+  },
+  "properties_base_definition_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "properties.base.definition",
+   "required": false,
+   "string": "Properties Base Definition",
+   "type": "many2one"
+  },
+  "image_1920": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Image",
+   "type": "binary"
+  },
+  "image_1024": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Image 1024",
+   "type": "binary"
+  },
+  "image_512": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Image 512",
+   "type": "binary"
+  },
+  "image_256": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Image 256",
+   "type": "binary"
+  },
+  "image_128": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Image 128",
+   "type": "binary"
+  },
+  "avatar_1920": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Avatar",
+   "type": "binary"
+  },
+  "avatar_1024": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Avatar 1024",
+   "type": "binary"
+  },
+  "avatar_512": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Avatar 512",
+   "type": "binary"
+  },
+  "avatar_256": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Avatar 256",
+   "type": "binary"
+  },
+  "avatar_128": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Avatar 128",
+   "type": "binary"
+  },
+  "name": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Name",
+   "type": "char"
+  },
+  "complete_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Complete Name",
+   "type": "char"
+  },
+  "parent_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Related Company",
+   "type": "many2one"
+  },
+  "parent_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Parent name",
+   "type": "char"
+  },
+  "child_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Contact",
+   "type": "one2many"
+  },
+  "ref": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Reference",
+   "type": "char"
+  },
+  "lang": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "en_US",
+     "English (US)"
+    ]
+   ],
+   "string": "Language",
+   "type": "selection"
+  },
+  "active_lang_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Active Lang Count",
+   "type": "integer"
+  },
+  "tz": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "Africa/Abidjan",
+     "Africa/Abidjan"
+    ],
+    [
+     "Africa/Accra",
+     "Africa/Accra"
+    ],
+    [
+     "Africa/Addis_Ababa",
+     "Africa/Addis_Ababa"
+    ],
+    [
+     "Africa/Algiers",
+     "Africa/Algiers"
+    ],
+    [
+     "Africa/Asmara",
+     "Africa/Asmara"
+    ],
+    [
+     "Africa/Asmera",
+     "Africa/Asmera"
+    ],
+    [
+     "Africa/Bamako",
+     "Africa/Bamako"
+    ],
+    [
+     "Africa/Bangui",
+     "Africa/Bangui"
+    ],
+    [
+     "Africa/Banjul",
+     "Africa/Banjul"
+    ],
+    [
+     "Africa/Bissau",
+     "Africa/Bissau"
+    ],
+    [
+     "Africa/Blantyre",
+     "Africa/Blantyre"
+    ],
+    [
+     "Africa/Brazzaville",
+     "Africa/Brazzaville"
+    ],
+    [
+     "Africa/Bujumbura",
+     "Africa/Bujumbura"
+    ],
+    [
+     "Africa/Cairo",
+     "Africa/Cairo"
+    ],
+    [
+     "Africa/Casablanca",
+     "Africa/Casablanca"
+    ],
+    [
+     "Africa/Ceuta",
+     "Africa/Ceuta"
+    ],
+    [
+     "Africa/Conakry",
+     "Africa/Conakry"
+    ],
+    [
+     "Africa/Dakar",
+     "Africa/Dakar"
+    ],
+    [
+     "Africa/Dar_es_Salaam",
+     "Africa/Dar_es_Salaam"
+    ],
+    [
+     "Africa/Djibouti",
+     "Africa/Djibouti"
+    ],
+    [
+     "Africa/Douala",
+     "Africa/Douala"
+    ],
+    [
+     "Africa/El_Aaiun",
+     "Africa/El_Aaiun"
+    ],
+    [
+     "Africa/Freetown",
+     "Africa/Freetown"
+    ],
+    [
+     "Africa/Gaborone",
+     "Africa/Gaborone"
+    ],
+    [
+     "Africa/Harare",
+     "Africa/Harare"
+    ],
+    [
+     "Africa/Johannesburg",
+     "Africa/Johannesburg"
+    ],
+    [
+     "Africa/Juba",
+     "Africa/Juba"
+    ],
+    [
+     "Africa/Kampala",
+     "Africa/Kampala"
+    ],
+    [
+     "Africa/Khartoum",
+     "Africa/Khartoum"
+    ],
+    [
+     "Africa/Kigali",
+     "Africa/Kigali"
+    ],
+    [
+     "Africa/Kinshasa",
+     "Africa/Kinshasa"
+    ],
+    [
+     "Africa/Lagos",
+     "Africa/Lagos"
+    ],
+    [
+     "Africa/Libreville",
+     "Africa/Libreville"
+    ],
+    [
+     "Africa/Lome",
+     "Africa/Lome"
+    ],
+    [
+     "Africa/Luanda",
+     "Africa/Luanda"
+    ],
+    [
+     "Africa/Lubumbashi",
+     "Africa/Lubumbashi"
+    ],
+    [
+     "Africa/Lusaka",
+     "Africa/Lusaka"
+    ],
+    [
+     "Africa/Malabo",
+     "Africa/Malabo"
+    ],
+    [
+     "Africa/Maputo",
+     "Africa/Maputo"
+    ],
+    [
+     "Africa/Maseru",
+     "Africa/Maseru"
+    ],
+    [
+     "Africa/Mbabane",
+     "Africa/Mbabane"
+    ],
+    [
+     "Africa/Mogadishu",
+     "Africa/Mogadishu"
+    ],
+    [
+     "Africa/Monrovia",
+     "Africa/Monrovia"
+    ],
+    [
+     "Africa/Nairobi",
+     "Africa/Nairobi"
+    ],
+    [
+     "Africa/Ndjamena",
+     "Africa/Ndjamena"
+    ],
+    [
+     "Africa/Niamey",
+     "Africa/Niamey"
+    ],
+    [
+     "Africa/Nouakchott",
+     "Africa/Nouakchott"
+    ],
+    [
+     "Africa/Ouagadougou",
+     "Africa/Ouagadougou"
+    ],
+    [
+     "Africa/Porto-Novo",
+     "Africa/Porto-Novo"
+    ],
+    [
+     "Africa/Sao_Tome",
+     "Africa/Sao_Tome"
+    ],
+    [
+     "Africa/Timbuktu",
+     "Africa/Timbuktu"
+    ],
+    [
+     "Africa/Tripoli",
+     "Africa/Tripoli"
+    ],
+    [
+     "Africa/Tunis",
+     "Africa/Tunis"
+    ],
+    [
+     "Africa/Windhoek",
+     "Africa/Windhoek"
+    ],
+    [
+     "America/Adak",
+     "America/Adak"
+    ],
+    [
+     "America/Anchorage",
+     "America/Anchorage"
+    ],
+    [
+     "America/Anguilla",
+     "America/Anguilla"
+    ],
+    [
+     "America/Antigua",
+     "America/Antigua"
+    ],
+    [
+     "America/Araguaina",
+     "America/Araguaina"
+    ],
+    [
+     "America/Argentina/Buenos_Aires",
+     "America/Argentina/Buenos_Aires"
+    ],
+    [
+     "America/Argentina/Catamarca",
+     "America/Argentina/Catamarca"
+    ],
+    [
+     "America/Argentina/ComodRivadavia",
+     "America/Argentina/ComodRivadavia"
+    ],
+    [
+     "America/Argentina/Cordoba",
+     "America/Argentina/Cordoba"
+    ],
+    [
+     "America/Argentina/Jujuy",
+     "America/Argentina/Jujuy"
+    ],
+    [
+     "America/Argentina/La_Rioja",
+     "America/Argentina/La_Rioja"
+    ],
+    [
+     "America/Argentina/Mendoza",
+     "America/Argentina/Mendoza"
+    ],
+    [
+     "America/Argentina/Rio_Gallegos",
+     "America/Argentina/Rio_Gallegos"
+    ],
+    [
+     "America/Argentina/Salta",
+     "America/Argentina/Salta"
+    ],
+    [
+     "America/Argentina/San_Juan",
+     "America/Argentina/San_Juan"
+    ],
+    [
+     "America/Argentina/San_Luis",
+     "America/Argentina/San_Luis"
+    ],
+    [
+     "America/Argentina/Tucuman",
+     "America/Argentina/Tucuman"
+    ],
+    [
+     "America/Argentina/Ushuaia",
+     "America/Argentina/Ushuaia"
+    ],
+    [
+     "America/Aruba",
+     "America/Aruba"
+    ],
+    [
+     "America/Asuncion",
+     "America/Asuncion"
+    ],
+    [
+     "America/Atikokan",
+     "America/Atikokan"
+    ],
+    [
+     "America/Atka",
+     "America/Atka"
+    ],
+    [
+     "America/Bahia",
+     "America/Bahia"
+    ],
+    [
+     "America/Bahia_Banderas",
+     "America/Bahia_Banderas"
+    ],
+    [
+     "America/Barbados",
+     "America/Barbados"
+    ],
+    [
+     "America/Belem",
+     "America/Belem"
+    ],
+    [
+     "America/Belize",
+     "America/Belize"
+    ],
+    [
+     "America/Blanc-Sablon",
+     "America/Blanc-Sablon"
+    ],
+    [
+     "America/Boa_Vista",
+     "America/Boa_Vista"
+    ],
+    [
+     "America/Bogota",
+     "America/Bogota"
+    ],
+    [
+     "America/Boise",
+     "America/Boise"
+    ],
+    [
+     "America/Buenos_Aires",
+     "America/Buenos_Aires"
+    ],
+    [
+     "America/Cambridge_Bay",
+     "America/Cambridge_Bay"
+    ],
+    [
+     "America/Campo_Grande",
+     "America/Campo_Grande"
+    ],
+    [
+     "America/Cancun",
+     "America/Cancun"
+    ],
+    [
+     "America/Caracas",
+     "America/Caracas"
+    ],
+    [
+     "America/Catamarca",
+     "America/Catamarca"
+    ],
+    [
+     "America/Cayenne",
+     "America/Cayenne"
+    ],
+    [
+     "America/Cayman",
+     "America/Cayman"
+    ],
+    [
+     "America/Chicago",
+     "America/Chicago"
+    ],
+    [
+     "America/Chihuahua",
+     "America/Chihuahua"
+    ],
+    [
+     "America/Ciudad_Juarez",
+     "America/Ciudad_Juarez"
+    ],
+    [
+     "America/Coral_Harbour",
+     "America/Coral_Harbour"
+    ],
+    [
+     "America/Cordoba",
+     "America/Cordoba"
+    ],
+    [
+     "America/Costa_Rica",
+     "America/Costa_Rica"
+    ],
+    [
+     "America/Coyhaique",
+     "America/Coyhaique"
+    ],
+    [
+     "America/Creston",
+     "America/Creston"
+    ],
+    [
+     "America/Cuiaba",
+     "America/Cuiaba"
+    ],
+    [
+     "America/Curacao",
+     "America/Curacao"
+    ],
+    [
+     "America/Danmarkshavn",
+     "America/Danmarkshavn"
+    ],
+    [
+     "America/Dawson",
+     "America/Dawson"
+    ],
+    [
+     "America/Dawson_Creek",
+     "America/Dawson_Creek"
+    ],
+    [
+     "America/Denver",
+     "America/Denver"
+    ],
+    [
+     "America/Detroit",
+     "America/Detroit"
+    ],
+    [
+     "America/Dominica",
+     "America/Dominica"
+    ],
+    [
+     "America/Edmonton",
+     "America/Edmonton"
+    ],
+    [
+     "America/Eirunepe",
+     "America/Eirunepe"
+    ],
+    [
+     "America/El_Salvador",
+     "America/El_Salvador"
+    ],
+    [
+     "America/Ensenada",
+     "America/Ensenada"
+    ],
+    [
+     "America/Fort_Nelson",
+     "America/Fort_Nelson"
+    ],
+    [
+     "America/Fort_Wayne",
+     "America/Fort_Wayne"
+    ],
+    [
+     "America/Fortaleza",
+     "America/Fortaleza"
+    ],
+    [
+     "America/Glace_Bay",
+     "America/Glace_Bay"
+    ],
+    [
+     "America/Godthab",
+     "America/Godthab"
+    ],
+    [
+     "America/Goose_Bay",
+     "America/Goose_Bay"
+    ],
+    [
+     "America/Grand_Turk",
+     "America/Grand_Turk"
+    ],
+    [
+     "America/Grenada",
+     "America/Grenada"
+    ],
+    [
+     "America/Guadeloupe",
+     "America/Guadeloupe"
+    ],
+    [
+     "America/Guatemala",
+     "America/Guatemala"
+    ],
+    [
+     "America/Guayaquil",
+     "America/Guayaquil"
+    ],
+    [
+     "America/Guyana",
+     "America/Guyana"
+    ],
+    [
+     "America/Halifax",
+     "America/Halifax"
+    ],
+    [
+     "America/Havana",
+     "America/Havana"
+    ],
+    [
+     "America/Hermosillo",
+     "America/Hermosillo"
+    ],
+    [
+     "America/Indiana/Indianapolis",
+     "America/Indiana/Indianapolis"
+    ],
+    [
+     "America/Indiana/Knox",
+     "America/Indiana/Knox"
+    ],
+    [
+     "America/Indiana/Marengo",
+     "America/Indiana/Marengo"
+    ],
+    [
+     "America/Indiana/Petersburg",
+     "America/Indiana/Petersburg"
+    ],
+    [
+     "America/Indiana/Tell_City",
+     "America/Indiana/Tell_City"
+    ],
+    [
+     "America/Indiana/Vevay",
+     "America/Indiana/Vevay"
+    ],
+    [
+     "America/Indiana/Vincennes",
+     "America/Indiana/Vincennes"
+    ],
+    [
+     "America/Indiana/Winamac",
+     "America/Indiana/Winamac"
+    ],
+    [
+     "America/Indianapolis",
+     "America/Indianapolis"
+    ],
+    [
+     "America/Inuvik",
+     "America/Inuvik"
+    ],
+    [
+     "America/Iqaluit",
+     "America/Iqaluit"
+    ],
+    [
+     "America/Jamaica",
+     "America/Jamaica"
+    ],
+    [
+     "America/Jujuy",
+     "America/Jujuy"
+    ],
+    [
+     "America/Juneau",
+     "America/Juneau"
+    ],
+    [
+     "America/Kentucky/Louisville",
+     "America/Kentucky/Louisville"
+    ],
+    [
+     "America/Kentucky/Monticello",
+     "America/Kentucky/Monticello"
+    ],
+    [
+     "America/Knox_IN",
+     "America/Knox_IN"
+    ],
+    [
+     "America/Kralendijk",
+     "America/Kralendijk"
+    ],
+    [
+     "America/La_Paz",
+     "America/La_Paz"
+    ],
+    [
+     "America/Lima",
+     "America/Lima"
+    ],
+    [
+     "America/Los_Angeles",
+     "America/Los_Angeles"
+    ],
+    [
+     "America/Louisville",
+     "America/Louisville"
+    ],
+    [
+     "America/Lower_Princes",
+     "America/Lower_Princes"
+    ],
+    [
+     "America/Maceio",
+     "America/Maceio"
+    ],
+    [
+     "America/Managua",
+     "America/Managua"
+    ],
+    [
+     "America/Manaus",
+     "America/Manaus"
+    ],
+    [
+     "America/Marigot",
+     "America/Marigot"
+    ],
+    [
+     "America/Martinique",
+     "America/Martinique"
+    ],
+    [
+     "America/Matamoros",
+     "America/Matamoros"
+    ],
+    [
+     "America/Mazatlan",
+     "America/Mazatlan"
+    ],
+    [
+     "America/Mendoza",
+     "America/Mendoza"
+    ],
+    [
+     "America/Menominee",
+     "America/Menominee"
+    ],
+    [
+     "America/Merida",
+     "America/Merida"
+    ],
+    [
+     "America/Metlakatla",
+     "America/Metlakatla"
+    ],
+    [
+     "America/Mexico_City",
+     "America/Mexico_City"
+    ],
+    [
+     "America/Miquelon",
+     "America/Miquelon"
+    ],
+    [
+     "America/Moncton",
+     "America/Moncton"
+    ],
+    [
+     "America/Monterrey",
+     "America/Monterrey"
+    ],
+    [
+     "America/Montevideo",
+     "America/Montevideo"
+    ],
+    [
+     "America/Montreal",
+     "America/Montreal"
+    ],
+    [
+     "America/Montserrat",
+     "America/Montserrat"
+    ],
+    [
+     "America/Nassau",
+     "America/Nassau"
+    ],
+    [
+     "America/New_York",
+     "America/New_York"
+    ],
+    [
+     "America/Nipigon",
+     "America/Nipigon"
+    ],
+    [
+     "America/Nome",
+     "America/Nome"
+    ],
+    [
+     "America/Noronha",
+     "America/Noronha"
+    ],
+    [
+     "America/North_Dakota/Beulah",
+     "America/North_Dakota/Beulah"
+    ],
+    [
+     "America/North_Dakota/Center",
+     "America/North_Dakota/Center"
+    ],
+    [
+     "America/North_Dakota/New_Salem",
+     "America/North_Dakota/New_Salem"
+    ],
+    [
+     "America/Nuuk",
+     "America/Nuuk"
+    ],
+    [
+     "America/Ojinaga",
+     "America/Ojinaga"
+    ],
+    [
+     "America/Panama",
+     "America/Panama"
+    ],
+    [
+     "America/Pangnirtung",
+     "America/Pangnirtung"
+    ],
+    [
+     "America/Paramaribo",
+     "America/Paramaribo"
+    ],
+    [
+     "America/Phoenix",
+     "America/Phoenix"
+    ],
+    [
+     "America/Port-au-Prince",
+     "America/Port-au-Prince"
+    ],
+    [
+     "America/Port_of_Spain",
+     "America/Port_of_Spain"
+    ],
+    [
+     "America/Porto_Acre",
+     "America/Porto_Acre"
+    ],
+    [
+     "America/Porto_Velho",
+     "America/Porto_Velho"
+    ],
+    [
+     "America/Puerto_Rico",
+     "America/Puerto_Rico"
+    ],
+    [
+     "America/Punta_Arenas",
+     "America/Punta_Arenas"
+    ],
+    [
+     "America/Rainy_River",
+     "America/Rainy_River"
+    ],
+    [
+     "America/Rankin_Inlet",
+     "America/Rankin_Inlet"
+    ],
+    [
+     "America/Recife",
+     "America/Recife"
+    ],
+    [
+     "America/Regina",
+     "America/Regina"
+    ],
+    [
+     "America/Resolute",
+     "America/Resolute"
+    ],
+    [
+     "America/Rio_Branco",
+     "America/Rio_Branco"
+    ],
+    [
+     "America/Rosario",
+     "America/Rosario"
+    ],
+    [
+     "America/Santa_Isabel",
+     "America/Santa_Isabel"
+    ],
+    [
+     "America/Santarem",
+     "America/Santarem"
+    ],
+    [
+     "America/Santiago",
+     "America/Santiago"
+    ],
+    [
+     "America/Santo_Domingo",
+     "America/Santo_Domingo"
+    ],
+    [
+     "America/Sao_Paulo",
+     "America/Sao_Paulo"
+    ],
+    [
+     "America/Scoresbysund",
+     "America/Scoresbysund"
+    ],
+    [
+     "America/Shiprock",
+     "America/Shiprock"
+    ],
+    [
+     "America/Sitka",
+     "America/Sitka"
+    ],
+    [
+     "America/St_Barthelemy",
+     "America/St_Barthelemy"
+    ],
+    [
+     "America/St_Johns",
+     "America/St_Johns"
+    ],
+    [
+     "America/St_Kitts",
+     "America/St_Kitts"
+    ],
+    [
+     "America/St_Lucia",
+     "America/St_Lucia"
+    ],
+    [
+     "America/St_Thomas",
+     "America/St_Thomas"
+    ],
+    [
+     "America/St_Vincent",
+     "America/St_Vincent"
+    ],
+    [
+     "America/Swift_Current",
+     "America/Swift_Current"
+    ],
+    [
+     "America/Tegucigalpa",
+     "America/Tegucigalpa"
+    ],
+    [
+     "America/Thule",
+     "America/Thule"
+    ],
+    [
+     "America/Thunder_Bay",
+     "America/Thunder_Bay"
+    ],
+    [
+     "America/Tijuana",
+     "America/Tijuana"
+    ],
+    [
+     "America/Toronto",
+     "America/Toronto"
+    ],
+    [
+     "America/Tortola",
+     "America/Tortola"
+    ],
+    [
+     "America/Vancouver",
+     "America/Vancouver"
+    ],
+    [
+     "America/Virgin",
+     "America/Virgin"
+    ],
+    [
+     "America/Whitehorse",
+     "America/Whitehorse"
+    ],
+    [
+     "America/Winnipeg",
+     "America/Winnipeg"
+    ],
+    [
+     "America/Yakutat",
+     "America/Yakutat"
+    ],
+    [
+     "America/Yellowknife",
+     "America/Yellowknife"
+    ],
+    [
+     "Antarctica/Casey",
+     "Antarctica/Casey"
+    ],
+    [
+     "Antarctica/Davis",
+     "Antarctica/Davis"
+    ],
+    [
+     "Antarctica/DumontDUrville",
+     "Antarctica/DumontDUrville"
+    ],
+    [
+     "Antarctica/Macquarie",
+     "Antarctica/Macquarie"
+    ],
+    [
+     "Antarctica/Mawson",
+     "Antarctica/Mawson"
+    ],
+    [
+     "Antarctica/McMurdo",
+     "Antarctica/McMurdo"
+    ],
+    [
+     "Antarctica/Palmer",
+     "Antarctica/Palmer"
+    ],
+    [
+     "Antarctica/Rothera",
+     "Antarctica/Rothera"
+    ],
+    [
+     "Antarctica/South_Pole",
+     "Antarctica/South_Pole"
+    ],
+    [
+     "Antarctica/Syowa",
+     "Antarctica/Syowa"
+    ],
+    [
+     "Antarctica/Troll",
+     "Antarctica/Troll"
+    ],
+    [
+     "Antarctica/Vostok",
+     "Antarctica/Vostok"
+    ],
+    [
+     "Arctic/Longyearbyen",
+     "Arctic/Longyearbyen"
+    ],
+    [
+     "Asia/Aden",
+     "Asia/Aden"
+    ],
+    [
+     "Asia/Almaty",
+     "Asia/Almaty"
+    ],
+    [
+     "Asia/Amman",
+     "Asia/Amman"
+    ],
+    [
+     "Asia/Anadyr",
+     "Asia/Anadyr"
+    ],
+    [
+     "Asia/Aqtau",
+     "Asia/Aqtau"
+    ],
+    [
+     "Asia/Aqtobe",
+     "Asia/Aqtobe"
+    ],
+    [
+     "Asia/Ashgabat",
+     "Asia/Ashgabat"
+    ],
+    [
+     "Asia/Ashkhabad",
+     "Asia/Ashkhabad"
+    ],
+    [
+     "Asia/Atyrau",
+     "Asia/Atyrau"
+    ],
+    [
+     "Asia/Baghdad",
+     "Asia/Baghdad"
+    ],
+    [
+     "Asia/Bahrain",
+     "Asia/Bahrain"
+    ],
+    [
+     "Asia/Baku",
+     "Asia/Baku"
+    ],
+    [
+     "Asia/Bangkok",
+     "Asia/Bangkok"
+    ],
+    [
+     "Asia/Barnaul",
+     "Asia/Barnaul"
+    ],
+    [
+     "Asia/Beirut",
+     "Asia/Beirut"
+    ],
+    [
+     "Asia/Bishkek",
+     "Asia/Bishkek"
+    ],
+    [
+     "Asia/Brunei",
+     "Asia/Brunei"
+    ],
+    [
+     "Asia/Calcutta",
+     "Asia/Calcutta"
+    ],
+    [
+     "Asia/Chita",
+     "Asia/Chita"
+    ],
+    [
+     "Asia/Choibalsan",
+     "Asia/Choibalsan"
+    ],
+    [
+     "Asia/Chongqing",
+     "Asia/Chongqing"
+    ],
+    [
+     "Asia/Chungking",
+     "Asia/Chungking"
+    ],
+    [
+     "Asia/Colombo",
+     "Asia/Colombo"
+    ],
+    [
+     "Asia/Dacca",
+     "Asia/Dacca"
+    ],
+    [
+     "Asia/Damascus",
+     "Asia/Damascus"
+    ],
+    [
+     "Asia/Dhaka",
+     "Asia/Dhaka"
+    ],
+    [
+     "Asia/Dili",
+     "Asia/Dili"
+    ],
+    [
+     "Asia/Dubai",
+     "Asia/Dubai"
+    ],
+    [
+     "Asia/Dushanbe",
+     "Asia/Dushanbe"
+    ],
+    [
+     "Asia/Famagusta",
+     "Asia/Famagusta"
+    ],
+    [
+     "Asia/Gaza",
+     "Asia/Gaza"
+    ],
+    [
+     "Asia/Harbin",
+     "Asia/Harbin"
+    ],
+    [
+     "Asia/Hebron",
+     "Asia/Hebron"
+    ],
+    [
+     "Asia/Ho_Chi_Minh",
+     "Asia/Ho_Chi_Minh"
+    ],
+    [
+     "Asia/Hong_Kong",
+     "Asia/Hong_Kong"
+    ],
+    [
+     "Asia/Hovd",
+     "Asia/Hovd"
+    ],
+    [
+     "Asia/Irkutsk",
+     "Asia/Irkutsk"
+    ],
+    [
+     "Asia/Istanbul",
+     "Asia/Istanbul"
+    ],
+    [
+     "Asia/Jakarta",
+     "Asia/Jakarta"
+    ],
+    [
+     "Asia/Jayapura",
+     "Asia/Jayapura"
+    ],
+    [
+     "Asia/Jerusalem",
+     "Asia/Jerusalem"
+    ],
+    [
+     "Asia/Kabul",
+     "Asia/Kabul"
+    ],
+    [
+     "Asia/Kamchatka",
+     "Asia/Kamchatka"
+    ],
+    [
+     "Asia/Karachi",
+     "Asia/Karachi"
+    ],
+    [
+     "Asia/Kashgar",
+     "Asia/Kashgar"
+    ],
+    [
+     "Asia/Kathmandu",
+     "Asia/Kathmandu"
+    ],
+    [
+     "Asia/Katmandu",
+     "Asia/Katmandu"
+    ],
+    [
+     "Asia/Khandyga",
+     "Asia/Khandyga"
+    ],
+    [
+     "Asia/Kolkata",
+     "Asia/Kolkata"
+    ],
+    [
+     "Asia/Krasnoyarsk",
+     "Asia/Krasnoyarsk"
+    ],
+    [
+     "Asia/Kuala_Lumpur",
+     "Asia/Kuala_Lumpur"
+    ],
+    [
+     "Asia/Kuching",
+     "Asia/Kuching"
+    ],
+    [
+     "Asia/Kuwait",
+     "Asia/Kuwait"
+    ],
+    [
+     "Asia/Macao",
+     "Asia/Macao"
+    ],
+    [
+     "Asia/Macau",
+     "Asia/Macau"
+    ],
+    [
+     "Asia/Magadan",
+     "Asia/Magadan"
+    ],
+    [
+     "Asia/Makassar",
+     "Asia/Makassar"
+    ],
+    [
+     "Asia/Manila",
+     "Asia/Manila"
+    ],
+    [
+     "Asia/Muscat",
+     "Asia/Muscat"
+    ],
+    [
+     "Asia/Nicosia",
+     "Asia/Nicosia"
+    ],
+    [
+     "Asia/Novokuznetsk",
+     "Asia/Novokuznetsk"
+    ],
+    [
+     "Asia/Novosibirsk",
+     "Asia/Novosibirsk"
+    ],
+    [
+     "Asia/Omsk",
+     "Asia/Omsk"
+    ],
+    [
+     "Asia/Oral",
+     "Asia/Oral"
+    ],
+    [
+     "Asia/Phnom_Penh",
+     "Asia/Phnom_Penh"
+    ],
+    [
+     "Asia/Pontianak",
+     "Asia/Pontianak"
+    ],
+    [
+     "Asia/Pyongyang",
+     "Asia/Pyongyang"
+    ],
+    [
+     "Asia/Qatar",
+     "Asia/Qatar"
+    ],
+    [
+     "Asia/Qostanay",
+     "Asia/Qostanay"
+    ],
+    [
+     "Asia/Qyzylorda",
+     "Asia/Qyzylorda"
+    ],
+    [
+     "Asia/Rangoon",
+     "Asia/Rangoon"
+    ],
+    [
+     "Asia/Riyadh",
+     "Asia/Riyadh"
+    ],
+    [
+     "Asia/Saigon",
+     "Asia/Saigon"
+    ],
+    [
+     "Asia/Sakhalin",
+     "Asia/Sakhalin"
+    ],
+    [
+     "Asia/Samarkand",
+     "Asia/Samarkand"
+    ],
+    [
+     "Asia/Seoul",
+     "Asia/Seoul"
+    ],
+    [
+     "Asia/Shanghai",
+     "Asia/Shanghai"
+    ],
+    [
+     "Asia/Singapore",
+     "Asia/Singapore"
+    ],
+    [
+     "Asia/Srednekolymsk",
+     "Asia/Srednekolymsk"
+    ],
+    [
+     "Asia/Taipei",
+     "Asia/Taipei"
+    ],
+    [
+     "Asia/Tashkent",
+     "Asia/Tashkent"
+    ],
+    [
+     "Asia/Tbilisi",
+     "Asia/Tbilisi"
+    ],
+    [
+     "Asia/Tehran",
+     "Asia/Tehran"
+    ],
+    [
+     "Asia/Tel_Aviv",
+     "Asia/Tel_Aviv"
+    ],
+    [
+     "Asia/Thimbu",
+     "Asia/Thimbu"
+    ],
+    [
+     "Asia/Thimphu",
+     "Asia/Thimphu"
+    ],
+    [
+     "Asia/Tokyo",
+     "Asia/Tokyo"
+    ],
+    [
+     "Asia/Tomsk",
+     "Asia/Tomsk"
+    ],
+    [
+     "Asia/Ujung_Pandang",
+     "Asia/Ujung_Pandang"
+    ],
+    [
+     "Asia/Ulaanbaatar",
+     "Asia/Ulaanbaatar"
+    ],
+    [
+     "Asia/Ulan_Bator",
+     "Asia/Ulan_Bator"
+    ],
+    [
+     "Asia/Urumqi",
+     "Asia/Urumqi"
+    ],
+    [
+     "Asia/Ust-Nera",
+     "Asia/Ust-Nera"
+    ],
+    [
+     "Asia/Vientiane",
+     "Asia/Vientiane"
+    ],
+    [
+     "Asia/Vladivostok",
+     "Asia/Vladivostok"
+    ],
+    [
+     "Asia/Yakutsk",
+     "Asia/Yakutsk"
+    ],
+    [
+     "Asia/Yangon",
+     "Asia/Yangon"
+    ],
+    [
+     "Asia/Yekaterinburg",
+     "Asia/Yekaterinburg"
+    ],
+    [
+     "Asia/Yerevan",
+     "Asia/Yerevan"
+    ],
+    [
+     "Atlantic/Azores",
+     "Atlantic/Azores"
+    ],
+    [
+     "Atlantic/Bermuda",
+     "Atlantic/Bermuda"
+    ],
+    [
+     "Atlantic/Canary",
+     "Atlantic/Canary"
+    ],
+    [
+     "Atlantic/Cape_Verde",
+     "Atlantic/Cape_Verde"
+    ],
+    [
+     "Atlantic/Faeroe",
+     "Atlantic/Faeroe"
+    ],
+    [
+     "Atlantic/Faroe",
+     "Atlantic/Faroe"
+    ],
+    [
+     "Atlantic/Jan_Mayen",
+     "Atlantic/Jan_Mayen"
+    ],
+    [
+     "Atlantic/Madeira",
+     "Atlantic/Madeira"
+    ],
+    [
+     "Atlantic/Reykjavik",
+     "Atlantic/Reykjavik"
+    ],
+    [
+     "Atlantic/South_Georgia",
+     "Atlantic/South_Georgia"
+    ],
+    [
+     "Atlantic/St_Helena",
+     "Atlantic/St_Helena"
+    ],
+    [
+     "Atlantic/Stanley",
+     "Atlantic/Stanley"
+    ],
+    [
+     "Australia/ACT",
+     "Australia/ACT"
+    ],
+    [
+     "Australia/Adelaide",
+     "Australia/Adelaide"
+    ],
+    [
+     "Australia/Brisbane",
+     "Australia/Brisbane"
+    ],
+    [
+     "Australia/Broken_Hill",
+     "Australia/Broken_Hill"
+    ],
+    [
+     "Australia/Canberra",
+     "Australia/Canberra"
+    ],
+    [
+     "Australia/Currie",
+     "Australia/Currie"
+    ],
+    [
+     "Australia/Darwin",
+     "Australia/Darwin"
+    ],
+    [
+     "Australia/Eucla",
+     "Australia/Eucla"
+    ],
+    [
+     "Australia/Hobart",
+     "Australia/Hobart"
+    ],
+    [
+     "Australia/LHI",
+     "Australia/LHI"
+    ],
+    [
+     "Australia/Lindeman",
+     "Australia/Lindeman"
+    ],
+    [
+     "Australia/Lord_Howe",
+     "Australia/Lord_Howe"
+    ],
+    [
+     "Australia/Melbourne",
+     "Australia/Melbourne"
+    ],
+    [
+     "Australia/NSW",
+     "Australia/NSW"
+    ],
+    [
+     "Australia/North",
+     "Australia/North"
+    ],
+    [
+     "Australia/Perth",
+     "Australia/Perth"
+    ],
+    [
+     "Australia/Queensland",
+     "Australia/Queensland"
+    ],
+    [
+     "Australia/South",
+     "Australia/South"
+    ],
+    [
+     "Australia/Sydney",
+     "Australia/Sydney"
+    ],
+    [
+     "Australia/Tasmania",
+     "Australia/Tasmania"
+    ],
+    [
+     "Australia/Victoria",
+     "Australia/Victoria"
+    ],
+    [
+     "Australia/West",
+     "Australia/West"
+    ],
+    [
+     "Australia/Yancowinna",
+     "Australia/Yancowinna"
+    ],
+    [
+     "Brazil/Acre",
+     "Brazil/Acre"
+    ],
+    [
+     "Brazil/DeNoronha",
+     "Brazil/DeNoronha"
+    ],
+    [
+     "Brazil/East",
+     "Brazil/East"
+    ],
+    [
+     "Brazil/West",
+     "Brazil/West"
+    ],
+    [
+     "CET",
+     "CET"
+    ],
+    [
+     "CST6CDT",
+     "CST6CDT"
+    ],
+    [
+     "Canada/Atlantic",
+     "Canada/Atlantic"
+    ],
+    [
+     "Canada/Central",
+     "Canada/Central"
+    ],
+    [
+     "Canada/Eastern",
+     "Canada/Eastern"
+    ],
+    [
+     "Canada/Mountain",
+     "Canada/Mountain"
+    ],
+    [
+     "Canada/Newfoundland",
+     "Canada/Newfoundland"
+    ],
+    [
+     "Canada/Pacific",
+     "Canada/Pacific"
+    ],
+    [
+     "Canada/Saskatchewan",
+     "Canada/Saskatchewan"
+    ],
+    [
+     "Canada/Yukon",
+     "Canada/Yukon"
+    ],
+    [
+     "Chile/Continental",
+     "Chile/Continental"
+    ],
+    [
+     "Chile/EasterIsland",
+     "Chile/EasterIsland"
+    ],
+    [
+     "Cuba",
+     "Cuba"
+    ],
+    [
+     "EET",
+     "EET"
+    ],
+    [
+     "EST",
+     "EST"
+    ],
+    [
+     "EST5EDT",
+     "EST5EDT"
+    ],
+    [
+     "Egypt",
+     "Egypt"
+    ],
+    [
+     "Eire",
+     "Eire"
+    ],
+    [
+     "Europe/Amsterdam",
+     "Europe/Amsterdam"
+    ],
+    [
+     "Europe/Andorra",
+     "Europe/Andorra"
+    ],
+    [
+     "Europe/Astrakhan",
+     "Europe/Astrakhan"
+    ],
+    [
+     "Europe/Athens",
+     "Europe/Athens"
+    ],
+    [
+     "Europe/Belfast",
+     "Europe/Belfast"
+    ],
+    [
+     "Europe/Belgrade",
+     "Europe/Belgrade"
+    ],
+    [
+     "Europe/Berlin",
+     "Europe/Berlin"
+    ],
+    [
+     "Europe/Bratislava",
+     "Europe/Bratislava"
+    ],
+    [
+     "Europe/Brussels",
+     "Europe/Brussels"
+    ],
+    [
+     "Europe/Bucharest",
+     "Europe/Bucharest"
+    ],
+    [
+     "Europe/Budapest",
+     "Europe/Budapest"
+    ],
+    [
+     "Europe/Busingen",
+     "Europe/Busingen"
+    ],
+    [
+     "Europe/Chisinau",
+     "Europe/Chisinau"
+    ],
+    [
+     "Europe/Copenhagen",
+     "Europe/Copenhagen"
+    ],
+    [
+     "Europe/Dublin",
+     "Europe/Dublin"
+    ],
+    [
+     "Europe/Gibraltar",
+     "Europe/Gibraltar"
+    ],
+    [
+     "Europe/Guernsey",
+     "Europe/Guernsey"
+    ],
+    [
+     "Europe/Helsinki",
+     "Europe/Helsinki"
+    ],
+    [
+     "Europe/Isle_of_Man",
+     "Europe/Isle_of_Man"
+    ],
+    [
+     "Europe/Istanbul",
+     "Europe/Istanbul"
+    ],
+    [
+     "Europe/Jersey",
+     "Europe/Jersey"
+    ],
+    [
+     "Europe/Kaliningrad",
+     "Europe/Kaliningrad"
+    ],
+    [
+     "Europe/Kiev",
+     "Europe/Kiev"
+    ],
+    [
+     "Europe/Kirov",
+     "Europe/Kirov"
+    ],
+    [
+     "Europe/Kyiv",
+     "Europe/Kyiv"
+    ],
+    [
+     "Europe/Lisbon",
+     "Europe/Lisbon"
+    ],
+    [
+     "Europe/Ljubljana",
+     "Europe/Ljubljana"
+    ],
+    [
+     "Europe/London",
+     "Europe/London"
+    ],
+    [
+     "Europe/Luxembourg",
+     "Europe/Luxembourg"
+    ],
+    [
+     "Europe/Madrid",
+     "Europe/Madrid"
+    ],
+    [
+     "Europe/Malta",
+     "Europe/Malta"
+    ],
+    [
+     "Europe/Mariehamn",
+     "Europe/Mariehamn"
+    ],
+    [
+     "Europe/Minsk",
+     "Europe/Minsk"
+    ],
+    [
+     "Europe/Monaco",
+     "Europe/Monaco"
+    ],
+    [
+     "Europe/Moscow",
+     "Europe/Moscow"
+    ],
+    [
+     "Europe/Nicosia",
+     "Europe/Nicosia"
+    ],
+    [
+     "Europe/Oslo",
+     "Europe/Oslo"
+    ],
+    [
+     "Europe/Paris",
+     "Europe/Paris"
+    ],
+    [
+     "Europe/Podgorica",
+     "Europe/Podgorica"
+    ],
+    [
+     "Europe/Prague",
+     "Europe/Prague"
+    ],
+    [
+     "Europe/Riga",
+     "Europe/Riga"
+    ],
+    [
+     "Europe/Rome",
+     "Europe/Rome"
+    ],
+    [
+     "Europe/Samara",
+     "Europe/Samara"
+    ],
+    [
+     "Europe/San_Marino",
+     "Europe/San_Marino"
+    ],
+    [
+     "Europe/Sarajevo",
+     "Europe/Sarajevo"
+    ],
+    [
+     "Europe/Saratov",
+     "Europe/Saratov"
+    ],
+    [
+     "Europe/Simferopol",
+     "Europe/Simferopol"
+    ],
+    [
+     "Europe/Skopje",
+     "Europe/Skopje"
+    ],
+    [
+     "Europe/Sofia",
+     "Europe/Sofia"
+    ],
+    [
+     "Europe/Stockholm",
+     "Europe/Stockholm"
+    ],
+    [
+     "Europe/Tallinn",
+     "Europe/Tallinn"
+    ],
+    [
+     "Europe/Tirane",
+     "Europe/Tirane"
+    ],
+    [
+     "Europe/Tiraspol",
+     "Europe/Tiraspol"
+    ],
+    [
+     "Europe/Ulyanovsk",
+     "Europe/Ulyanovsk"
+    ],
+    [
+     "Europe/Uzhgorod",
+     "Europe/Uzhgorod"
+    ],
+    [
+     "Europe/Vaduz",
+     "Europe/Vaduz"
+    ],
+    [
+     "Europe/Vatican",
+     "Europe/Vatican"
+    ],
+    [
+     "Europe/Vienna",
+     "Europe/Vienna"
+    ],
+    [
+     "Europe/Vilnius",
+     "Europe/Vilnius"
+    ],
+    [
+     "Europe/Volgograd",
+     "Europe/Volgograd"
+    ],
+    [
+     "Europe/Warsaw",
+     "Europe/Warsaw"
+    ],
+    [
+     "Europe/Zagreb",
+     "Europe/Zagreb"
+    ],
+    [
+     "Europe/Zaporozhye",
+     "Europe/Zaporozhye"
+    ],
+    [
+     "Europe/Zurich",
+     "Europe/Zurich"
+    ],
+    [
+     "GB",
+     "GB"
+    ],
+    [
+     "GB-Eire",
+     "GB-Eire"
+    ],
+    [
+     "GMT",
+     "GMT"
+    ],
+    [
+     "GMT+0",
+     "GMT+0"
+    ],
+    [
+     "GMT-0",
+     "GMT-0"
+    ],
+    [
+     "GMT0",
+     "GMT0"
+    ],
+    [
+     "Greenwich",
+     "Greenwich"
+    ],
+    [
+     "HST",
+     "HST"
+    ],
+    [
+     "Hongkong",
+     "Hongkong"
+    ],
+    [
+     "Iceland",
+     "Iceland"
+    ],
+    [
+     "Indian/Antananarivo",
+     "Indian/Antananarivo"
+    ],
+    [
+     "Indian/Chagos",
+     "Indian/Chagos"
+    ],
+    [
+     "Indian/Christmas",
+     "Indian/Christmas"
+    ],
+    [
+     "Indian/Cocos",
+     "Indian/Cocos"
+    ],
+    [
+     "Indian/Comoro",
+     "Indian/Comoro"
+    ],
+    [
+     "Indian/Kerguelen",
+     "Indian/Kerguelen"
+    ],
+    [
+     "Indian/Mahe",
+     "Indian/Mahe"
+    ],
+    [
+     "Indian/Maldives",
+     "Indian/Maldives"
+    ],
+    [
+     "Indian/Mauritius",
+     "Indian/Mauritius"
+    ],
+    [
+     "Indian/Mayotte",
+     "Indian/Mayotte"
+    ],
+    [
+     "Indian/Reunion",
+     "Indian/Reunion"
+    ],
+    [
+     "Iran",
+     "Iran"
+    ],
+    [
+     "Israel",
+     "Israel"
+    ],
+    [
+     "Jamaica",
+     "Jamaica"
+    ],
+    [
+     "Japan",
+     "Japan"
+    ],
+    [
+     "Kwajalein",
+     "Kwajalein"
+    ],
+    [
+     "Libya",
+     "Libya"
+    ],
+    [
+     "MET",
+     "MET"
+    ],
+    [
+     "MST",
+     "MST"
+    ],
+    [
+     "MST7MDT",
+     "MST7MDT"
+    ],
+    [
+     "Mexico/BajaNorte",
+     "Mexico/BajaNorte"
+    ],
+    [
+     "Mexico/BajaSur",
+     "Mexico/BajaSur"
+    ],
+    [
+     "Mexico/General",
+     "Mexico/General"
+    ],
+    [
+     "NZ",
+     "NZ"
+    ],
+    [
+     "NZ-CHAT",
+     "NZ-CHAT"
+    ],
+    [
+     "Navajo",
+     "Navajo"
+    ],
+    [
+     "PRC",
+     "PRC"
+    ],
+    [
+     "PST8PDT",
+     "PST8PDT"
+    ],
+    [
+     "Pacific/Apia",
+     "Pacific/Apia"
+    ],
+    [
+     "Pacific/Auckland",
+     "Pacific/Auckland"
+    ],
+    [
+     "Pacific/Bougainville",
+     "Pacific/Bougainville"
+    ],
+    [
+     "Pacific/Chatham",
+     "Pacific/Chatham"
+    ],
+    [
+     "Pacific/Chuuk",
+     "Pacific/Chuuk"
+    ],
+    [
+     "Pacific/Easter",
+     "Pacific/Easter"
+    ],
+    [
+     "Pacific/Efate",
+     "Pacific/Efate"
+    ],
+    [
+     "Pacific/Enderbury",
+     "Pacific/Enderbury"
+    ],
+    [
+     "Pacific/Fakaofo",
+     "Pacific/Fakaofo"
+    ],
+    [
+     "Pacific/Fiji",
+     "Pacific/Fiji"
+    ],
+    [
+     "Pacific/Funafuti",
+     "Pacific/Funafuti"
+    ],
+    [
+     "Pacific/Galapagos",
+     "Pacific/Galapagos"
+    ],
+    [
+     "Pacific/Gambier",
+     "Pacific/Gambier"
+    ],
+    [
+     "Pacific/Guadalcanal",
+     "Pacific/Guadalcanal"
+    ],
+    [
+     "Pacific/Guam",
+     "Pacific/Guam"
+    ],
+    [
+     "Pacific/Honolulu",
+     "Pacific/Honolulu"
+    ],
+    [
+     "Pacific/Johnston",
+     "Pacific/Johnston"
+    ],
+    [
+     "Pacific/Kanton",
+     "Pacific/Kanton"
+    ],
+    [
+     "Pacific/Kiritimati",
+     "Pacific/Kiritimati"
+    ],
+    [
+     "Pacific/Kosrae",
+     "Pacific/Kosrae"
+    ],
+    [
+     "Pacific/Kwajalein",
+     "Pacific/Kwajalein"
+    ],
+    [
+     "Pacific/Majuro",
+     "Pacific/Majuro"
+    ],
+    [
+     "Pacific/Marquesas",
+     "Pacific/Marquesas"
+    ],
+    [
+     "Pacific/Midway",
+     "Pacific/Midway"
+    ],
+    [
+     "Pacific/Nauru",
+     "Pacific/Nauru"
+    ],
+    [
+     "Pacific/Niue",
+     "Pacific/Niue"
+    ],
+    [
+     "Pacific/Norfolk",
+     "Pacific/Norfolk"
+    ],
+    [
+     "Pacific/Noumea",
+     "Pacific/Noumea"
+    ],
+    [
+     "Pacific/Pago_Pago",
+     "Pacific/Pago_Pago"
+    ],
+    [
+     "Pacific/Palau",
+     "Pacific/Palau"
+    ],
+    [
+     "Pacific/Pitcairn",
+     "Pacific/Pitcairn"
+    ],
+    [
+     "Pacific/Pohnpei",
+     "Pacific/Pohnpei"
+    ],
+    [
+     "Pacific/Ponape",
+     "Pacific/Ponape"
+    ],
+    [
+     "Pacific/Port_Moresby",
+     "Pacific/Port_Moresby"
+    ],
+    [
+     "Pacific/Rarotonga",
+     "Pacific/Rarotonga"
+    ],
+    [
+     "Pacific/Saipan",
+     "Pacific/Saipan"
+    ],
+    [
+     "Pacific/Samoa",
+     "Pacific/Samoa"
+    ],
+    [
+     "Pacific/Tahiti",
+     "Pacific/Tahiti"
+    ],
+    [
+     "Pacific/Tarawa",
+     "Pacific/Tarawa"
+    ],
+    [
+     "Pacific/Tongatapu",
+     "Pacific/Tongatapu"
+    ],
+    [
+     "Pacific/Truk",
+     "Pacific/Truk"
+    ],
+    [
+     "Pacific/Wake",
+     "Pacific/Wake"
+    ],
+    [
+     "Pacific/Wallis",
+     "Pacific/Wallis"
+    ],
+    [
+     "Pacific/Yap",
+     "Pacific/Yap"
+    ],
+    [
+     "Poland",
+     "Poland"
+    ],
+    [
+     "Portugal",
+     "Portugal"
+    ],
+    [
+     "ROC",
+     "ROC"
+    ],
+    [
+     "ROK",
+     "ROK"
+    ],
+    [
+     "Singapore",
+     "Singapore"
+    ],
+    [
+     "Turkey",
+     "Turkey"
+    ],
+    [
+     "UCT",
+     "UCT"
+    ],
+    [
+     "US/Alaska",
+     "US/Alaska"
+    ],
+    [
+     "US/Aleutian",
+     "US/Aleutian"
+    ],
+    [
+     "US/Arizona",
+     "US/Arizona"
+    ],
+    [
+     "US/Central",
+     "US/Central"
+    ],
+    [
+     "US/East-Indiana",
+     "US/East-Indiana"
+    ],
+    [
+     "US/Eastern",
+     "US/Eastern"
+    ],
+    [
+     "US/Hawaii",
+     "US/Hawaii"
+    ],
+    [
+     "US/Indiana-Starke",
+     "US/Indiana-Starke"
+    ],
+    [
+     "US/Michigan",
+     "US/Michigan"
+    ],
+    [
+     "US/Mountain",
+     "US/Mountain"
+    ],
+    [
+     "US/Pacific",
+     "US/Pacific"
+    ],
+    [
+     "US/Samoa",
+     "US/Samoa"
+    ],
+    [
+     "UTC",
+     "UTC"
+    ],
+    [
+     "Universal",
+     "Universal"
+    ],
+    [
+     "W-SU",
+     "W-SU"
+    ],
+    [
+     "WET",
+     "WET"
+    ],
+    [
+     "Zulu",
+     "Zulu"
+    ],
+    [
+     "Etc/GMT",
+     "Etc/GMT"
+    ],
+    [
+     "Etc/GMT+0",
+     "Etc/GMT+0"
+    ],
+    [
+     "Etc/GMT+1",
+     "Etc/GMT+1"
+    ],
+    [
+     "Etc/GMT+10",
+     "Etc/GMT+10"
+    ],
+    [
+     "Etc/GMT+11",
+     "Etc/GMT+11"
+    ],
+    [
+     "Etc/GMT+12",
+     "Etc/GMT+12"
+    ],
+    [
+     "Etc/GMT+2",
+     "Etc/GMT+2"
+    ],
+    [
+     "Etc/GMT+3",
+     "Etc/GMT+3"
+    ],
+    [
+     "Etc/GMT+4",
+     "Etc/GMT+4"
+    ],
+    [
+     "Etc/GMT+5",
+     "Etc/GMT+5"
+    ],
+    [
+     "Etc/GMT+6",
+     "Etc/GMT+6"
+    ],
+    [
+     "Etc/GMT+7",
+     "Etc/GMT+7"
+    ],
+    [
+     "Etc/GMT+8",
+     "Etc/GMT+8"
+    ],
+    [
+     "Etc/GMT+9",
+     "Etc/GMT+9"
+    ],
+    [
+     "Etc/GMT-0",
+     "Etc/GMT-0"
+    ],
+    [
+     "Etc/GMT-1",
+     "Etc/GMT-1"
+    ],
+    [
+     "Etc/GMT-10",
+     "Etc/GMT-10"
+    ],
+    [
+     "Etc/GMT-11",
+     "Etc/GMT-11"
+    ],
+    [
+     "Etc/GMT-12",
+     "Etc/GMT-12"
+    ],
+    [
+     "Etc/GMT-13",
+     "Etc/GMT-13"
+    ],
+    [
+     "Etc/GMT-14",
+     "Etc/GMT-14"
+    ],
+    [
+     "Etc/GMT-2",
+     "Etc/GMT-2"
+    ],
+    [
+     "Etc/GMT-3",
+     "Etc/GMT-3"
+    ],
+    [
+     "Etc/GMT-4",
+     "Etc/GMT-4"
+    ],
+    [
+     "Etc/GMT-5",
+     "Etc/GMT-5"
+    ],
+    [
+     "Etc/GMT-6",
+     "Etc/GMT-6"
+    ],
+    [
+     "Etc/GMT-7",
+     "Etc/GMT-7"
+    ],
+    [
+     "Etc/GMT-8",
+     "Etc/GMT-8"
+    ],
+    [
+     "Etc/GMT-9",
+     "Etc/GMT-9"
+    ],
+    [
+     "Etc/GMT0",
+     "Etc/GMT0"
+    ],
+    [
+     "Etc/Greenwich",
+     "Etc/Greenwich"
+    ],
+    [
+     "Etc/UCT",
+     "Etc/UCT"
+    ],
+    [
+     "Etc/UTC",
+     "Etc/UTC"
+    ],
+    [
+     "Etc/Universal",
+     "Etc/Universal"
+    ],
+    [
+     "Etc/Zulu",
+     "Etc/Zulu"
+    ]
+   ],
+   "string": "Timezone",
+   "type": "selection"
+  },
+  "tz_offset": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Timezone offset",
+   "type": "char"
+  },
+  "user_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.users",
+   "required": false,
+   "string": "Salesperson",
+   "type": "many2one"
+  },
+  "vat": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Tax ID",
+   "type": "char"
+  },
+  "vat_label": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Tax ID Label",
+   "type": "char"
+  },
+  "same_vat_partner_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Partner with same Tax ID",
+   "type": "many2one"
+  },
+  "same_company_registry_partner_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Partner with same Company Registry",
+   "type": "many2one"
+  },
+  "company_registry": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Company ID",
+   "type": "char"
+  },
+  "company_registry_label": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Company ID Label",
+   "type": "char"
+  },
+  "company_registry_placeholder": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Company Registry Placeholder",
+   "type": "char"
+  },
+  "bank_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.partner.bank",
+   "required": false,
+   "string": "Banks",
+   "type": "one2many"
+  },
+  "website": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Website Link",
+   "type": "char"
+  },
+  "comment": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Notes",
+   "type": "html"
+  },
+  "category_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.partner.category",
+   "required": false,
+   "string": "Tags",
+   "type": "many2many"
+  },
+  "active": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Active",
+   "type": "boolean"
+  },
+  "employee": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Employee",
+   "type": "boolean"
+  },
+  "function": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Job Position",
+   "type": "char"
+  },
+  "type": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "contact",
+     "Contact"
+    ],
+    [
+     "invoice",
+     "Invoice"
+    ],
+    [
+     "delivery",
+     "Delivery"
+    ],
+    [
+     "other",
+     "Other"
+    ]
+   ],
+   "string": "Address Type",
+   "type": "selection"
+  },
+  "type_address_label": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Address Type Description",
+   "type": "char"
+  },
+  "street": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Street",
+   "type": "char"
+  },
+  "street2": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Street2",
+   "type": "char"
+  },
+  "zip": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Zip",
+   "type": "char"
+  },
+  "city": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "City",
+   "type": "char"
+  },
+  "state_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.country.state",
+   "required": false,
+   "string": "State",
+   "type": "many2one"
+  },
+  "country_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.country",
+   "required": false,
+   "string": "Country",
+   "type": "many2one"
+  },
+  "country_code": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Country Code",
+   "type": "char"
+  },
+  "partner_latitude": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Geo Latitude",
+   "type": "float"
+  },
+  "partner_longitude": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Geo Longitude",
+   "type": "float"
+  },
+  "email": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Email",
+   "type": "char"
+  },
+  "email_formatted": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Formatted Email",
+   "type": "char"
+  },
+  "phone": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Phone",
+   "type": "char"
+  },
+  "is_company": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Is a Company",
+   "type": "boolean"
+  },
+  "is_public": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is Public",
+   "type": "boolean"
+  },
+  "industry_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.partner.industry",
+   "required": false,
+   "string": "Industry",
+   "type": "many2one"
+  },
+  "company_type": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "person",
+     "Person"
+    ],
+    [
+     "company",
+     "Company"
+    ]
+   ],
+   "string": "Company Type",
+   "type": "selection"
+  },
+  "company_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.company",
+   "required": false,
+   "string": "Company",
+   "type": "many2one"
+  },
+  "color": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Color Index",
+   "type": "integer"
+  },
+  "user_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.users",
+   "required": false,
+   "string": "Users",
+   "type": "one2many"
+  },
+  "main_user_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Main User",
+   "type": "many2one"
+  },
+  "partner_share": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Share Partner",
+   "type": "boolean"
+  },
+  "contact_address": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Complete Address",
+   "type": "char"
+  },
+  "commercial_partner_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Commercial Entity",
+   "type": "many2one"
+  },
+  "commercial_company_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Company Name Entity",
+   "type": "char"
+  },
+  "company_name": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Company Name",
+   "type": "char"
+  },
+  "barcode": {
+   "company_dependent": true,
+   "readonly": false,
+   "required": false,
+   "string": "Barcode",
+   "type": "char"
+  },
+  "self": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Self",
+   "type": "many2one"
+  },
+  "application_statistics": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Stats",
+   "type": "json"
+  },
+  "create_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Created by",
+   "type": "many2one"
+  },
+  "create_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Created on",
+   "type": "datetime"
+  },
+  "write_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Last Updated by",
+   "type": "many2one"
+  },
+  "write_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Last Updated on",
+   "type": "datetime"
+  },
+  "contact_address_complete": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Contact Address Complete",
+   "type": "char"
+  },
+  "channel_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "discuss.channel",
+   "required": false,
+   "string": "Channels",
+   "type": "many2many"
+  },
+  "channel_member_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "discuss.channel.member",
+   "required": false,
+   "string": "Channel Member",
+   "type": "one2many"
+  },
+  "is_in_call": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is In Call",
+   "type": "boolean"
+  },
+  "rtc_session_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "discuss.channel.rtc.session",
+   "required": false,
+   "string": "Rtc Session",
+   "type": "one2many"
+  },
+  "contact_address_inline": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Inlined Complete Address",
+   "type": "char"
+  },
+  "im_status": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "IM Status",
+   "type": "char"
+  },
+  "offline_since": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Offline since",
+   "type": "datetime"
+  },
+  "image_medium": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Medium-sized image",
+   "type": "binary"
+  },
+  "agent_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "ai.agent",
+   "required": false,
+   "string": "Agent",
+   "type": "one2many"
+  },
+  "signup_type": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Signup Token Type",
+   "type": "char"
+  },
+  "phone_sanitized": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Sanitized Number",
+   "type": "char"
+  },
+  "phone_sanitized_blacklisted": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Phone Blacklisted",
+   "type": "boolean"
+  },
+  "phone_blacklisted": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Blacklisted Phone is Phone",
+   "type": "boolean"
+  },
+  "phone_mobile_search": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Phone Number",
+   "type": "char"
+  },
+  "property_product_pricelist": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.pricelist",
+   "required": false,
+   "string": "Pricelist",
+   "type": "many2one"
+  },
+  "specific_property_product_pricelist": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "product.pricelist",
+   "required": false,
+   "string": "Specific Property Product Pricelist",
+   "type": "many2one"
+  },
+  "ocn_token": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "OCN Token",
+   "type": "char"
+  },
+  "payment_token_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "payment.token",
+   "required": false,
+   "string": "Payment Tokens",
+   "type": "one2many"
+  },
+  "payment_token_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Payment Token Count",
+   "type": "integer"
+  },
+  "fiscal_country_codes": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Fiscal Country Codes",
+   "type": "char"
+  },
+  "fiscal_country_group_codes": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Fiscal Country Group Codes",
+   "type": "json"
+  },
+  "partner_vat_placeholder": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Partner Vat Placeholder",
+   "type": "char"
+  },
+  "partner_company_registry_placeholder": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Partner Company Registry Placeholder",
+   "type": "char"
+  },
+  "duplicate_bank_partner_ids": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Duplicate Bank Partner",
+   "type": "many2many"
+  },
+  "credit": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Total Receivable",
+   "type": "monetary"
+  },
+  "credit_to_invoice": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Credit To Invoice",
+   "type": "monetary"
+  },
+  "credit_limit": {
+   "company_dependent": true,
+   "readonly": false,
+   "required": false,
+   "string": "Credit Limit",
+   "type": "float"
+  },
+  "use_partner_credit_limit": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Partner Limit",
+   "type": "boolean"
+  },
+  "show_credit_limit": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Show Credit Limit",
+   "type": "boolean"
+  },
+  "days_sales_outstanding": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Days Sales Outstanding (DSO)",
+   "type": "float"
+  },
+  "debit": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Total Payable",
+   "type": "monetary"
+  },
+  "total_invoiced": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Total Invoiced",
+   "type": "monetary"
+  },
+  "currency_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.currency",
+   "required": false,
+   "string": "Currency",
+   "type": "many2one"
+  },
+  "property_account_payable_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.account",
+   "required": false,
+   "string": "Account Payable",
+   "type": "many2one"
+  },
+  "property_account_receivable_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.account",
+   "required": false,
+   "string": "Account Receivable",
+   "type": "many2one"
+  },
+  "property_account_position_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.fiscal.position",
+   "required": false,
+   "string": "Fiscal Position",
+   "type": "many2one"
+  },
+  "property_payment_term_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.payment.term",
+   "required": false,
+   "string": "Customer Payment Terms",
+   "type": "many2one"
+  },
+  "property_supplier_payment_term_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.payment.term",
+   "required": false,
+   "string": "Vendor Payment Terms",
+   "type": "many2one"
+  },
+  "ref_company_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.company",
+   "required": false,
+   "string": "Companies that refers to partner",
+   "type": "one2many"
+  },
+  "supplier_invoice_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "# Vendor Bills",
+   "type": "integer"
+  },
+  "account_move_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Account Move Count",
+   "type": "integer"
+  },
+  "invoice_ids": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "account.move",
+   "required": false,
+   "string": "Invoices",
+   "type": "one2many"
+  },
+  "contract_ids": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "account.analytic.account",
+   "required": false,
+   "string": "Partner Contracts",
+   "type": "one2many"
+  },
+  "bank_account_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Bank",
+   "type": "integer"
+  },
+  "trust": {
+   "company_dependent": true,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "good",
+     "Good Debtor"
+    ],
+    [
+     "normal",
+     "Normal Debtor"
+    ],
+    [
+     "bad",
+     "Bad Debtor"
+    ]
+   ],
+   "string": "Degree of trust you have in this debtor",
+   "type": "selection"
+  },
+  "ignore_abnormal_invoice_date": {
+   "company_dependent": true,
+   "readonly": false,
+   "required": false,
+   "string": "Ignore Abnormal Invoice Date",
+   "type": "boolean"
+  },
+  "ignore_abnormal_invoice_amount": {
+   "company_dependent": true,
+   "readonly": false,
+   "required": false,
+   "string": "Ignore Abnormal Invoice Amount",
+   "type": "boolean"
+  },
+  "invoice_sending_method": {
+   "company_dependent": true,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "manual",
+     "Manual"
+    ],
+    [
+     "email",
+     "by Email"
+    ],
+    [
+     "snailmail",
+     "by Post"
+    ]
+   ],
+   "string": "Invoice sending",
+   "type": "selection"
+  },
+  "invoice_edi_format": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "facturx",
+     "France (FacturX)"
+    ],
+    [
+     "ubl_bis3",
+     "EU Standard (Peppol Bis 3.0)"
+    ],
+    [
+     "zugferd",
+     "Germany (ZUGFeRD)"
+    ],
+    [
+     "xrechnung",
+     "Germany (XRechnung)"
+    ],
+    [
+     "nlcius",
+     "Netherlands (NLCIUS)"
+    ],
+    [
+     "ubl_a_nz",
+     "Australia (BIS Billing 3.0 A-NZ)"
+    ],
+    [
+     "ubl_sg",
+     "Singapore (BIS Billing 3.0 SG)"
+    ]
+   ],
+   "string": "eInvoice format",
+   "type": "selection"
+  },
+  "invoice_edi_format_store": {
+   "company_dependent": true,
+   "readonly": false,
+   "required": false,
+   "string": "Invoice Edi Format Store",
+   "type": "char"
+  },
+  "display_invoice_edi_format": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Display Invoice Edi Format",
+   "type": "boolean"
+  },
+  "invoice_template_pdf_report_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "ir.actions.report",
+   "required": false,
+   "string": "Invoice report",
+   "type": "many2one"
+  },
+  "available_invoice_template_pdf_report_ids": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "ir.actions.report",
+   "required": false,
+   "string": "Available Invoice Template Pdf Report",
+   "type": "one2many"
+  },
+  "display_invoice_template_pdf_report_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Display Invoice Template Pdf Report",
+   "type": "boolean"
+  },
+  "supplier_rank": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Supplier Rank",
+   "type": "integer"
+  },
+  "customer_rank": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Customer Rank",
+   "type": "integer"
+  },
+  "autopost_bills": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": true,
+   "selection": [
+    [
+     "always",
+     "Always"
+    ],
+    [
+     "ask",
+     "Ask after 3 validations without edits"
+    ],
+    [
+     "never",
+     "Never"
+    ]
+   ],
+   "string": "Auto-post bills",
+   "type": "selection"
+  },
+  "property_outbound_payment_method_line_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.payment.method.line",
+   "required": false,
+   "string": "Property Outbound Payment Method Line",
+   "type": "many2one"
+  },
+  "property_inbound_payment_method_line_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.payment.method.line",
+   "required": false,
+   "string": "Property Inbound Payment Method Line",
+   "type": "many2one"
+  },
+  "property_stock_customer": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "stock.location",
+   "required": false,
+   "string": "Customer Location",
+   "type": "many2one"
+  },
+  "property_stock_supplier": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "stock.location",
+   "required": false,
+   "string": "Vendor Location",
+   "type": "many2one"
+  },
+  "picking_warn_msg": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Message for Stock Picking",
+   "type": "text"
+  },
+  "global_location_number": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "GLN",
+   "type": "char"
+  },
+  "is_ubl_format": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is Ubl Format",
+   "type": "boolean"
+  },
+  "is_peppol_edi_format": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is Peppol Edi Format",
+   "type": "boolean"
+  },
+  "peppol_endpoint": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Peppol Endpoint",
+   "type": "char"
+  },
+  "peppol_eas": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "9923",
+     "Albania VAT"
+    ],
+    [
+     "9922",
+     "Andorra VAT"
+    ],
+    [
+     "0151",
+     "Australia ABN"
+    ],
+    [
+     "9914",
+     "Austria UID"
+    ],
+    [
+     "9915",
+     "Austria VOKZ"
+    ],
+    [
+     "0208",
+     "Belgian Company Registry"
+    ],
+    [
+     "9925",
+     "Belgian VAT"
+    ],
+    [
+     "9924",
+     "Bosnia and Herzegovina VAT"
+    ],
+    [
+     "9926",
+     "Bulgaria VAT"
+    ],
+    [
+     "9934",
+     "Croatia VAT"
+    ],
+    [
+     "9928",
+     "Cyprus VAT"
+    ],
+    [
+     "9929",
+     "Czech Republic VAT"
+    ],
+    [
+     "0096",
+     "Denmark P"
+    ],
+    [
+     "0184",
+     "Denmark CVR"
+    ],
+    [
+     "0198",
+     "Denmark SE"
+    ],
+    [
+     "0191",
+     "Estonia Company code"
+    ],
+    [
+     "9931",
+     "Estonia VAT"
+    ],
+    [
+     "0037",
+     "Finland LY-tunnus"
+    ],
+    [
+     "0216",
+     "Finland OVT code"
+    ],
+    [
+     "0213",
+     "Finland VAT"
+    ],
+    [
+     "0002",
+     "France SIRENE"
+    ],
+    [
+     "0009",
+     "France SIRET"
+    ],
+    [
+     "9957",
+     "France VAT"
+    ],
+    [
+     "0225",
+     "France FRCTC Electronic Address"
+    ],
+    [
+     "0240",
+     "France Register of legal persons"
+    ],
+    [
+     "0246",
+     "German Electronic Business Address"
+    ],
+    [
+     "0204",
+     "Germany Leitweg-ID"
+    ],
+    [
+     "9930",
+     "Germany VAT"
+    ],
+    [
+     "9933",
+     "Greece VAT"
+    ],
+    [
+     "9910",
+     "Hungary VAT"
+    ],
+    [
+     "0196",
+     "Iceland Kennitala"
+    ],
+    [
+     "9935",
+     "Ireland VAT"
+    ],
+    [
+     "0211",
+     "Italia Partita IVA"
+    ],
+    [
+     "0097",
+     "Italia FTI"
+    ],
+    [
+     "0188",
+     "Japan SST"
+    ],
+    [
+     "0221",
+     "Japan IIN"
+    ],
+    [
+     "0218",
+     "Latvia Unified registration number"
+    ],
+    [
+     "9939",
+     "Latvia VAT"
+    ],
+    [
+     "9936",
+     "Liechtenstein VAT"
+    ],
+    [
+     "0200",
+     "Lithuania JAK"
+    ],
+    [
+     "9937",
+     "Lithuania VAT"
+    ],
+    [
+     "9938",
+     "Luxembourg VAT"
+    ],
+    [
+     "9942",
+     "Macedonia VAT"
+    ],
+    [
+     "0230",
+     "Malaysia"
+    ],
+    [
+     "9943",
+     "Malta VAT"
+    ],
+    [
+     "9940",
+     "Monaco VAT"
+    ],
+    [
+     "9941",
+     "Montenegro VAT"
+    ],
+    [
+     "0106",
+     "Netherlands KvK"
+    ],
+    [
+     "0190",
+     "Netherlands OIN"
+    ],
+    [
+     "9944",
+     "Netherlands VAT"
+    ],
+    [
+     "0244",
+     "Nigeria Tax Identification"
+    ],
+    [
+     "0192",
+     "Norway Org.nr."
+    ],
+    [
+     "9945",
+     "Poland VAT"
+    ],
+    [
+     "9946",
+     "Portugal VAT"
+    ],
+    [
+     "9947",
+     "Romania VAT"
+    ],
+    [
+     "9948",
+     "Serbia VAT"
+    ],
+    [
+     "0195",
+     "Singapore UEN"
+    ],
+    [
+     "0245",
+     "SK Tax identification number (DIČ)"
+    ],
+    [
+     "9949",
+     "Slovenia VAT"
+    ],
+    [
+     "9950",
+     "Slovakia VAT"
+    ],
+    [
+     "9920",
+     "Spain VAT"
+    ],
+    [
+     "0007",
+     "Sweden Org.nr."
+    ],
+    [
+     "9955",
+     "Sweden VAT"
+    ],
+    [
+     "9927",
+     "Swiss VAT"
+    ],
+    [
+     "0183",
+     "Swiss UIDB"
+    ],
+    [
+     "9952",
+     "Turkey VAT"
+    ],
+    [
+     "0235",
+     "UAE Tax Identification Number (TIN)"
+    ],
+    [
+     "9932",
+     "United Kingdom VAT"
+    ],
+    [
+     "9959",
+     "USA EIN"
+    ],
+    [
+     "0060",
+     "DUNS Number"
+    ],
+    [
+     "0088",
+     "EAN Location Code"
+    ],
+    [
+     "0130",
+     "Directorates of the European Commission"
+    ],
+    [
+     "0135",
+     "SIA Object Identifiers"
+    ],
+    [
+     "0142",
+     "SECETI Object Identifiers"
+    ],
+    [
+     "0193",
+     "UBL.BE party identifier"
+    ],
+    [
+     "0199",
+     "Legal Entity Identifier (LEI)"
+    ],
+    [
+     "0201",
+     "Codice Univoco Unità Organizzativa iPA"
+    ],
+    [
+     "0202",
+     "Indirizzo di Posta Elettronica Certificata"
+    ],
+    [
+     "0209",
+     "GS1 identification keys"
+    ],
+    [
+     "0210",
+     "Codice Fiscale"
+    ],
+    [
+     "9913",
+     "Business Registers Network"
+    ],
+    [
+     "9918",
+     "S.W.I.F.T"
+    ],
+    [
+     "9919",
+     "Kennziffer des Unternehmensregisters"
+    ],
+    [
+     "9951",
+     "San Marino VAT"
+    ],
+    [
+     "9953",
+     "Vatican VAT"
+    ],
+    [
+     "AN",
+     "O.F.T.P. (ODETTE File Transfer Protocol)"
+    ],
+    [
+     "AQ",
+     "X.400 address for mail text"
+    ],
+    [
+     "AS",
+     "AS2 exchange"
+    ],
+    [
+     "AU",
+     "File Transfer Protocol"
+    ],
+    [
+     "EM",
+     "Electronic mail"
+    ]
+   ],
+   "string": "Peppol e-address (EAS)",
+   "type": "selection"
+  },
+  "available_peppol_eas": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Available Peppol Eas",
+   "type": "json"
+  },
+  "online_partner_information": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Online Partner Information",
+   "type": "char"
+  },
+  "account_represented_company_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.company",
+   "required": false,
+   "string": "Account Represented Company",
+   "type": "one2many"
+  },
+  "sale_order_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Sale Order Count",
+   "type": "integer"
+  },
+  "sale_order_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "sale.order",
+   "required": false,
+   "string": "Sales Order",
+   "type": "one2many"
+  },
+  "sale_warn_msg": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Message for Sales Order",
+   "type": "text"
+  },
+  "followup_next_action_date": {
+   "company_dependent": true,
+   "readonly": false,
+   "required": false,
+   "string": "Next reminder",
+   "type": "date"
+  },
+  "unreconciled_aml_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "account.move.line",
+   "required": false,
+   "string": "Unreconciled Aml",
+   "type": "one2many"
+  },
+  "unpaid_invoice_ids": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "account.move",
+   "required": false,
+   "string": "Unpaid Invoice",
+   "type": "one2many"
+  },
+  "unpaid_invoices_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Unpaid Invoices Count",
+   "type": "integer"
+  },
+  "total_all_due": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Total All Due",
+   "type": "monetary"
+  },
+  "total_all_overdue": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Total All Overdue",
+   "type": "monetary"
+  },
+  "total_due": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Total Due",
+   "type": "monetary"
+  },
+  "total_overdue": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Total Overdue",
+   "type": "monetary"
+  },
+  "total_overdue_followup": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Total Overdue Followup",
+   "type": "monetary"
+  },
+  "followup_status": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "selection": [
+    [
+     "in_need_of_action",
+     "In need of action"
+    ],
+    [
+     "with_overdue_invoices",
+     "With overdue invoices"
+    ],
+    [
+     "no_action_needed",
+     "No action needed"
+    ]
+   ],
+   "string": "Follow-up Status",
+   "type": "selection"
+  },
+  "followup_line_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "account_followup.followup.line",
+   "required": false,
+   "string": "Follow-up Level",
+   "type": "many2one"
+  },
+  "followup_reminder_type": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "automatic",
+     "Automatic"
+    ],
+    [
+     "manual",
+     "Manual"
+    ]
+   ],
+   "string": "Reminders",
+   "type": "selection"
+  },
+  "followup_responsible_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "res.users",
+   "required": false,
+   "string": "Responsible",
+   "type": "many2one"
+  },
+  "has_moves": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Has Moves",
+   "type": "boolean"
+  },
+  "is_created_by_ocr": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Is Created By Ocr",
+   "type": "boolean"
+  }
+ },
+ "product.category": {
+  "id": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "ID",
+   "type": "integer"
+  },
+  "display_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Display Name",
+   "type": "char"
+  },
+  "message_is_follower": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is Follower",
+   "type": "boolean"
+  },
+  "message_follower_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.followers",
+   "required": false,
+   "string": "Followers",
+   "type": "one2many"
+  },
+  "message_partner_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Followers (Partners)",
+   "type": "many2many"
+  },
+  "message_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.message",
+   "required": false,
+   "string": "Messages",
+   "type": "one2many"
+  },
+  "has_message": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Has Message",
+   "type": "boolean"
+  },
+  "message_needaction": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Action Needed",
+   "type": "boolean"
+  },
+  "message_needaction_counter": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Number of Actions",
+   "type": "integer"
+  },
+  "message_has_error": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Message Delivery error",
+   "type": "boolean"
+  },
+  "message_has_error_counter": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Number of errors",
+   "type": "integer"
+  },
+  "message_attachment_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Attachment Count",
+   "type": "integer"
+  },
+  "website_message_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.message",
+   "required": false,
+   "string": "Website Messages",
+   "type": "one2many"
+  },
+  "message_has_sms_error": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "SMS Delivery error",
+   "type": "boolean"
+  },
+  "name": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": true,
+   "string": "Name",
+   "type": "char"
+  },
+  "complete_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Complete Name",
+   "type": "char"
+  },
+  "parent_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.category",
+   "required": false,
+   "string": "Parent Category",
+   "type": "many2one"
+  },
+  "parent_path": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Parent Path",
+   "type": "char"
+  },
+  "child_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.category",
+   "required": false,
+   "string": "Child Categories",
+   "type": "one2many"
+  },
+  "product_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "# Products",
+   "type": "integer"
+  },
+  "product_properties_definition": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Product Properties",
+   "type": "properties_definition"
+  },
+  "create_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Created by",
+   "type": "many2one"
+  },
+  "create_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Created on",
+   "type": "datetime"
+  },
+  "write_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Last Updated by",
+   "type": "many2one"
+  },
+  "write_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Last Updated on",
+   "type": "datetime"
+  },
+  "property_account_income_categ_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.account",
+   "required": false,
+   "string": "Income Account",
+   "type": "many2one"
+  },
+  "property_account_expense_categ_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.account",
+   "required": false,
+   "string": "Expense Account",
+   "type": "many2one"
+  },
+  "route_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "stock.route",
+   "required": false,
+   "string": "Routes",
+   "type": "many2many"
+  },
+  "removal_strategy_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.removal",
+   "required": false,
+   "string": "Force Removal Strategy",
+   "type": "many2one"
+  },
+  "parent_route_ids": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "stock.route",
+   "required": false,
+   "string": "Parent Routes",
+   "type": "many2many"
+  },
+  "total_route_ids": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "stock.route",
+   "required": false,
+   "string": "Total routes",
+   "type": "many2many"
+  },
+  "putaway_rule_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "stock.putaway.rule",
+   "required": false,
+   "string": "Putaway Rules",
+   "type": "one2many"
+  },
+  "packaging_reserve_method": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "full",
+     "Reserve Only Full Packagings"
+    ],
+    [
+     "partial",
+     "Reserve Partial Packagings"
+    ]
+   ],
+   "string": "Reserve Packagings",
+   "type": "selection"
+  },
+  "filter_for_stock_putaway_rule": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "stock.putaway.rule",
+   "type": "boolean"
+  },
+  "anglo_saxon_accounting": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Use Anglo-Saxon Accounting",
+   "type": "boolean"
+  },
+  "property_valuation": {
+   "company_dependent": true,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "periodic",
+     "Periodic (at closing)"
+    ],
+    [
+     "real_time",
+     "Perpetual (at invoicing)"
+    ]
+   ],
+   "string": "Inventory Valuation",
+   "type": "selection"
+  },
+  "property_cost_method": {
+   "company_dependent": true,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "standard",
+     "Standard Price"
+    ],
+    [
+     "fifo",
+     "First In First Out (FIFO)"
+    ],
+    [
+     "average",
+     "Average Cost (AVCO)"
+    ]
+   ],
+   "string": "Costing Method",
+   "type": "selection"
+  },
+  "property_stock_journal": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.journal",
+   "required": false,
+   "string": "Stock Journal",
+   "type": "many2one"
+  },
+  "property_stock_valuation_account_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.account",
+   "required": false,
+   "string": "Stock Valuation Account",
+   "type": "many2one"
+  },
+  "property_price_difference_account_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.account",
+   "required": false,
+   "string": "Price Difference Account",
+   "type": "many2one"
+  },
+  "account_stock_variation_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "account.account",
+   "required": false,
+   "string": "Stock Variation Account",
+   "type": "many2one"
+  }
+ },
+ "product.template": {
+  "id": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "ID",
+   "type": "integer"
+  },
+  "display_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Display Name",
+   "type": "char"
+  },
+  "image_1920": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Image",
+   "type": "binary"
+  },
+  "image_1024": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Image 1024",
+   "type": "binary"
+  },
+  "image_512": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Image 512",
+   "type": "binary"
+  },
+  "image_256": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Image 256",
+   "type": "binary"
+  },
+  "image_128": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Image 128",
+   "type": "binary"
+  },
+  "activity_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.activity",
+   "required": false,
+   "string": "Activities",
+   "type": "one2many"
+  },
+  "activity_state": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "selection": [
+    [
+     "overdue",
+     "Overdue"
+    ],
+    [
+     "today",
+     "Today"
+    ],
+    [
+     "planned",
+     "Planned"
+    ]
+   ],
+   "string": "Activity State",
+   "type": "selection"
+  },
+  "activity_user_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Responsible User",
+   "type": "many2one"
+  },
+  "activity_type_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.activity.type",
+   "required": false,
+   "string": "Next Activity Type",
+   "type": "many2one"
+  },
+  "activity_type_icon": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Activity Type Icon",
+   "type": "char"
+  },
+  "activity_date_deadline": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Next Activity Deadline",
+   "type": "date"
+  },
+  "my_activity_date_deadline": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "My Activity Deadline",
+   "type": "date"
+  },
+  "activity_summary": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Next Activity Summary",
+   "type": "char"
+  },
+  "activity_exception_decoration": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "selection": [
+    [
+     "warning",
+     "Alert"
+    ],
+    [
+     "danger",
+     "Error"
+    ]
+   ],
+   "string": "Activity Exception Decoration",
+   "type": "selection"
+  },
+  "activity_exception_icon": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Icon",
+   "type": "char"
+  },
+  "message_is_follower": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is Follower",
+   "type": "boolean"
+  },
+  "message_follower_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.followers",
+   "required": false,
+   "string": "Followers",
+   "type": "one2many"
+  },
+  "message_partner_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Followers (Partners)",
+   "type": "many2many"
+  },
+  "message_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.message",
+   "required": false,
+   "string": "Messages",
+   "type": "one2many"
+  },
+  "has_message": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Has Message",
+   "type": "boolean"
+  },
+  "message_needaction": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Action Needed",
+   "type": "boolean"
+  },
+  "message_needaction_counter": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Number of Actions",
+   "type": "integer"
+  },
+  "message_has_error": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Message Delivery error",
+   "type": "boolean"
+  },
+  "message_has_error_counter": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Number of errors",
+   "type": "integer"
+  },
+  "message_attachment_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Attachment Count",
+   "type": "integer"
+  },
+  "website_message_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.message",
+   "required": false,
+   "string": "Website Messages",
+   "type": "one2many"
+  },
+  "message_has_sms_error": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "SMS Delivery error",
+   "type": "boolean"
+  },
+  "name": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": true,
+   "string": "Name",
+   "type": "char"
+  },
+  "sequence": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Sequence",
+   "type": "integer"
+  },
+  "description": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Description",
+   "type": "html"
+  },
+  "description_purchase": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Purchase Description",
+   "type": "text"
+  },
+  "description_sale": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Sales Description",
+   "type": "text"
+  },
+  "type": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": true,
+   "selection": [
+    [
+     "consu",
+     "Goods"
+    ],
+    [
+     "service",
+     "Service"
+    ],
+    [
+     "combo",
+     "Combo"
+    ]
+   ],
+   "string": "Product Type",
+   "type": "selection"
+  },
+  "combo_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.combo",
+   "required": false,
+   "string": "Combo Choices",
+   "type": "many2many"
+  },
+  "service_tracking": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": true,
+   "selection": [
+    [
+     "no",
+     "Nothing"
+    ]
+   ],
+   "string": "Create on Order",
+   "type": "selection"
+  },
+  "categ_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.category",
+   "required": false,
+   "string": "Product Category",
+   "type": "many2one"
+  },
+  "currency_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.currency",
+   "required": false,
+   "string": "Currency",
+   "type": "many2one"
+  },
+  "cost_currency_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.currency",
+   "required": false,
+   "string": "Cost Currency",
+   "type": "many2one"
+  },
+  "list_price": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Sales Price",
+   "type": "float"
+  },
+  "standard_price": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Cost",
+   "type": "float"
+  },
+  "volume": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Volume",
+   "type": "float"
+  },
+  "volume_uom_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Volume unit of measure label",
+   "type": "char"
+  },
+  "weight": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Weight",
+   "type": "float"
+  },
+  "weight_uom_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Weight unit of measure label",
+   "type": "char"
+  },
+  "sale_ok": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Sales",
+   "type": "boolean"
+  },
+  "purchase_ok": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Purchase",
+   "type": "boolean"
+  },
+  "uom_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "uom.uom",
+   "required": true,
+   "string": "Unit",
+   "type": "many2one"
+  },
+  "uom_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "uom.uom",
+   "required": false,
+   "string": "Packagings",
+   "type": "many2many"
+  },
+  "uom_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Unit Name",
+   "type": "char"
+  },
+  "company_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.company",
+   "required": false,
+   "string": "Company",
+   "type": "many2one"
+  },
+  "seller_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.supplierinfo",
+   "required": false,
+   "string": "Vendors",
+   "type": "one2many"
+  },
+  "variant_seller_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.supplierinfo",
+   "required": false,
+   "string": "Variant Seller",
+   "type": "one2many"
+  },
+  "active": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Active",
+   "type": "boolean"
+  },
+  "color": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Color Index",
+   "type": "integer"
+  },
+  "is_product_variant": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is a product variant",
+   "type": "boolean"
+  },
+  "attribute_line_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.template.attribute.line",
+   "required": false,
+   "string": "Product Attributes",
+   "type": "one2many"
+  },
+  "valid_product_template_attribute_line_ids": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "product.template.attribute.line",
+   "required": false,
+   "string": "Valid Product Attribute Lines",
+   "type": "many2many"
+  },
+  "import_attribute_values": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Product Values",
+   "type": "char"
+  },
+  "product_variant_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.product",
+   "required": true,
+   "string": "Products",
+   "type": "one2many"
+  },
+  "product_variant_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "product.product",
+   "required": false,
+   "string": "Product",
+   "type": "many2one"
+  },
+  "product_variant_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "# Product Variants",
+   "type": "integer"
+  },
+  "barcode": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Barcode",
+   "type": "char"
+  },
+  "default_code": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Internal Reference",
+   "type": "char"
+  },
+  "pricelist_rule_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.pricelist.item",
+   "required": false,
+   "string": "Pricelist Rules",
+   "type": "one2many"
+  },
+  "product_document_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.document",
+   "required": false,
+   "string": "Documents",
+   "type": "one2many"
+  },
+  "product_document_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Documents Count",
+   "type": "integer"
+  },
+  "can_image_1024_be_zoomed": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Can Image 1024 be zoomed",
+   "type": "boolean"
+  },
+  "has_configurable_attributes": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is a configurable product",
+   "type": "boolean"
+  },
+  "is_dynamically_created": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is Dynamically Created",
+   "type": "boolean"
+  },
+  "product_tooltip": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Product Tooltip",
+   "type": "char"
+  },
+  "is_favorite": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Favorite",
+   "type": "boolean"
+  },
+  "product_tag_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.tag",
+   "required": false,
+   "string": "Tags",
+   "type": "many2many"
+  },
+  "product_properties": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Properties",
+   "type": "properties"
+  },
+  "create_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Created by",
+   "type": "many2one"
+  },
+  "create_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Created on",
+   "type": "datetime"
+  },
+  "write_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Last Updated by",
+   "type": "many2one"
+  },
+  "write_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Last Updated on",
+   "type": "datetime"
+  },
+  "taxes_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "account.tax",
+   "required": false,
+   "string": "Sales Taxes",
+   "type": "many2many"
+  },
+  "tax_string": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Tax String",
+   "type": "char"
+  },
+  "supplier_taxes_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "account.tax",
+   "required": false,
+   "string": "Purchase Taxes",
+   "type": "many2many"
+  },
+  "property_account_income_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.account",
+   "required": false,
+   "string": "Income Account",
+   "type": "many2one"
+  },
+  "property_account_expense_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.account",
+   "required": false,
+   "string": "Expense Account",
+   "type": "many2one"
+  },
+  "account_tag_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "account.account.tag",
+   "required": false,
+   "string": "Account Tags",
+   "type": "many2many"
+  },
+  "fiscal_country_codes": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Fiscal Country Codes",
+   "type": "char"
+  },
+  "is_storable": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Track Inventory",
+   "type": "boolean"
+  },
+  "responsible_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "res.users",
+   "required": false,
+   "string": "Responsible",
+   "type": "many2one"
+  },
+  "property_stock_production": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "stock.location",
+   "required": false,
+   "string": "Production Location",
+   "type": "many2one"
+  },
+  "property_stock_inventory": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "stock.location",
+   "required": false,
+   "string": "Inventory Location",
+   "type": "many2one"
+  },
+  "sale_delay": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Customer Lead Time",
+   "type": "integer"
+  },
+  "tracking": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": true,
+   "selection": [
+    [
+     "serial",
+     "By Unique Serial Number"
+    ],
+    [
+     "lot",
+     "By Lots"
+    ],
+    [
+     "none",
+     "By Quantity"
+    ]
+   ],
+   "string": "Tracking",
+   "type": "selection"
+  },
+  "lot_sequence_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "ir.sequence",
+   "required": false,
+   "string": "Serial/Lot Numbers Sequence",
+   "type": "many2one"
+  },
+  "serial_prefix_format": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Custom Lot/Serial",
+   "type": "char"
+  },
+  "next_serial": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Next Serial",
+   "type": "char"
+  },
+  "description_picking": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Description on Picking",
+   "type": "text"
+  },
+  "description_pickingout": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Description on Delivery Orders",
+   "type": "text"
+  },
+  "description_pickingin": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Description on Receptions",
+   "type": "text"
+  },
+  "qty_available": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Quantity On Hand",
+   "type": "float"
+  },
+  "virtual_available": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Forecasted Quantity",
+   "type": "float"
+  },
+  "incoming_qty": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Incoming",
+   "type": "float"
+  },
+  "outgoing_qty": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Outgoing",
+   "type": "float"
+  },
+  "location_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "stock.location",
+   "required": false,
+   "string": "Location",
+   "type": "many2one"
+  },
+  "warehouse_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "stock.warehouse",
+   "required": false,
+   "string": "Warehouse",
+   "type": "many2one"
+  },
+  "has_available_route_ids": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Routes can be selected on this product",
+   "type": "boolean"
+  },
+  "route_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "stock.route",
+   "required": false,
+   "string": "Routes",
+   "type": "many2many"
+  },
+  "nbr_moves_in": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Nbr Moves In",
+   "type": "integer"
+  },
+  "nbr_moves_out": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Nbr Moves Out",
+   "type": "integer"
+  },
+  "nbr_reordering_rules": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Reordering Rules",
+   "type": "integer"
+  },
+  "reordering_min_qty": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Reordering Min Qty",
+   "type": "float"
+  },
+  "reordering_max_qty": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Reordering Max Qty",
+   "type": "float"
+  },
+  "route_from_categ_ids": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "stock.route",
+   "required": false,
+   "string": "Category Routes",
+   "type": "many2many"
+  },
+  "show_on_hand_qty_status_button": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Show On Hand Qty Status Button",
+   "type": "boolean"
+  },
+  "show_forecasted_qty_status_button": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Show Forecasted Qty Status Button",
+   "type": "boolean"
+  },
+  "show_qty_update_button": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Show Qty Update Button",
+   "type": "boolean"
+  },
+  "cost_method": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "selection": [
+    [
+     "standard",
+     "Standard Price"
+    ],
+    [
+     "fifo",
+     "First In First Out (FIFO)"
+    ],
+    [
+     "average",
+     "Average Cost (AVCO)"
+    ]
+   ],
+   "string": "Cost Method",
+   "type": "selection"
+  },
+  "valuation": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "selection": [
+    [
+     "periodic",
+     "Periodic (at closing)"
+    ],
+    [
+     "real_time",
+     "Perpetual (at invoicing)"
+    ]
+   ],
+   "string": "Valuation",
+   "type": "selection"
+  },
+  "lot_valuated": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Valuation by Lot/Serial",
+   "type": "boolean"
+  },
+  "property_price_difference_account_id": {
+   "company_dependent": true,
+   "readonly": false,
+   "relation": "account.account",
+   "required": false,
+   "string": "Price Difference Account",
+   "type": "many2one"
+  },
+  "service_type": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "manual",
+     "Manually set quantities on order"
+    ]
+   ],
+   "string": "Track Service",
+   "type": "selection"
+  },
+  "sale_line_warn_msg": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Sales Order Line Warning",
+   "type": "text"
+  },
+  "expense_policy": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "no",
+     "No"
+    ],
+    [
+     "cost",
+     "At cost"
+    ],
+    [
+     "sales_price",
+     "Sales price"
+    ]
+   ],
+   "string": "Re-Invoice Costs",
+   "type": "selection"
+  },
+  "visible_expense_policy": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Re-Invoice Policy visible",
+   "type": "boolean"
+  },
+  "sales_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Sold",
+   "type": "float"
+  },
+  "invoice_policy": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "selection": [
+    [
+     "order",
+     "Ordered quantities"
+    ],
+    [
+     "delivery",
+     "Delivered quantities"
+    ]
+   ],
+   "string": "Invoicing Policy",
+   "type": "selection"
+  },
+  "optional_product_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.template",
+   "required": false,
+   "string": "Optional Products",
+   "type": "many2many"
+  }
+ },
+ "product.pricelist": {
+  "id": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "ID",
+   "type": "integer"
+  },
+  "display_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Display Name",
+   "type": "char"
+  },
+  "activity_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.activity",
+   "required": false,
+   "string": "Activities",
+   "type": "one2many"
+  },
+  "activity_state": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "selection": [
+    [
+     "overdue",
+     "Overdue"
+    ],
+    [
+     "today",
+     "Today"
+    ],
+    [
+     "planned",
+     "Planned"
+    ]
+   ],
+   "string": "Activity State",
+   "type": "selection"
+  },
+  "activity_user_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Responsible User",
+   "type": "many2one"
+  },
+  "activity_type_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.activity.type",
+   "required": false,
+   "string": "Next Activity Type",
+   "type": "many2one"
+  },
+  "activity_type_icon": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Activity Type Icon",
+   "type": "char"
+  },
+  "activity_date_deadline": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Next Activity Deadline",
+   "type": "date"
+  },
+  "my_activity_date_deadline": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "My Activity Deadline",
+   "type": "date"
+  },
+  "activity_summary": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Next Activity Summary",
+   "type": "char"
+  },
+  "activity_exception_decoration": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "selection": [
+    [
+     "warning",
+     "Alert"
+    ],
+    [
+     "danger",
+     "Error"
+    ]
+   ],
+   "string": "Activity Exception Decoration",
+   "type": "selection"
+  },
+  "activity_exception_icon": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Icon",
+   "type": "char"
+  },
+  "message_is_follower": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is Follower",
+   "type": "boolean"
+  },
+  "message_follower_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.followers",
+   "required": false,
+   "string": "Followers",
+   "type": "one2many"
+  },
+  "message_partner_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Followers (Partners)",
+   "type": "many2many"
+  },
+  "message_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.message",
+   "required": false,
+   "string": "Messages",
+   "type": "one2many"
+  },
+  "has_message": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Has Message",
+   "type": "boolean"
+  },
+  "message_needaction": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Action Needed",
+   "type": "boolean"
+  },
+  "message_needaction_counter": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Number of Actions",
+   "type": "integer"
+  },
+  "message_has_error": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Message Delivery error",
+   "type": "boolean"
+  },
+  "message_has_error_counter": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Number of errors",
+   "type": "integer"
+  },
+  "message_attachment_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Attachment Count",
+   "type": "integer"
+  },
+  "website_message_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "mail.message",
+   "required": false,
+   "string": "Website Messages",
+   "type": "one2many"
+  },
+  "message_has_sms_error": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "SMS Delivery error",
+   "type": "boolean"
+  },
+  "name": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": true,
+   "string": "Pricelist Name",
+   "type": "char"
+  },
+  "active": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Active",
+   "type": "boolean"
+  },
+  "sequence": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Sequence",
+   "type": "integer"
+  },
+  "currency_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.currency",
+   "required": true,
+   "string": "Currency",
+   "type": "many2one"
+  },
+  "company_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.company",
+   "required": false,
+   "string": "Company",
+   "type": "many2one"
+  },
+  "country_group_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.country.group",
+   "required": false,
+   "string": "Country Groups",
+   "type": "many2many"
+  },
+  "item_ids": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.pricelist.item",
+   "required": false,
+   "string": "Pricelist Rules",
+   "type": "one2many"
+  },
+  "create_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Created by",
+   "type": "many2one"
+  },
+  "create_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Created on",
+   "type": "datetime"
+  },
+  "write_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Last Updated by",
+   "type": "many2one"
+  },
+  "write_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Last Updated on",
+   "type": "datetime"
+  }
+ },
+ "product.pricelist.item": {
+  "id": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "ID",
+   "type": "integer"
+  },
+  "display_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Display Name",
+   "type": "char"
+  },
+  "pricelist_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.pricelist",
+   "required": false,
+   "string": "Pricelist",
+   "type": "many2one"
+  },
+  "is_pricelist_required": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Is Pricelist Required",
+   "type": "boolean"
+  },
+  "company_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.company",
+   "required": false,
+   "string": "Company",
+   "type": "many2one"
+  },
+  "currency_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.currency",
+   "required": false,
+   "string": "Currency",
+   "type": "many2one"
+  },
+  "date_start": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Start Date",
+   "type": "datetime"
+  },
+  "date_end": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "End Date",
+   "type": "datetime"
+  },
+  "min_quantity": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Min. Quantity",
+   "type": "float"
+  },
+  "applied_on": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": true,
+   "selection": [
+    [
+     "3_global",
+     "All Products"
+    ],
+    [
+     "2_product_category",
+     "Product Category"
+    ],
+    [
+     "1_product",
+     "Product"
+    ],
+    [
+     "0_product_variant",
+     "Product Variant"
+    ]
+   ],
+   "string": "Apply On",
+   "type": "selection"
+  },
+  "display_applied_on": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": true,
+   "selection": [
+    [
+     "1_product",
+     "Product"
+    ],
+    [
+     "2_product_category",
+     "Category"
+    ]
+   ],
+   "string": "Display Applied On",
+   "type": "selection"
+  },
+  "categ_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.category",
+   "required": false,
+   "string": "Category",
+   "type": "many2one"
+  },
+  "product_tmpl_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.template",
+   "required": false,
+   "string": "Product",
+   "type": "many2one"
+  },
+  "product_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.product",
+   "required": false,
+   "string": "Variant",
+   "type": "many2one"
+  },
+  "product_uom_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Unit Name",
+   "type": "char"
+  },
+  "product_variant_count": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "# Product Variants",
+   "type": "integer"
+  },
+  "base": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": true,
+   "selection": [
+    [
+     "list_price",
+     "Sales Price"
+    ],
+    [
+     "standard_price",
+     "Cost"
+    ],
+    [
+     "pricelist",
+     "Other Pricelist"
+    ]
+   ],
+   "string": "Based on",
+   "type": "selection"
+  },
+  "base_pricelist_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.pricelist",
+   "required": false,
+   "string": "Other Pricelist",
+   "type": "many2one"
+  },
+  "compute_price": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": true,
+   "selection": [
+    [
+     "percentage",
+     "Discount"
+    ],
+    [
+     "formula",
+     "Formula"
+    ],
+    [
+     "fixed",
+     "Fixed Price"
+    ]
+   ],
+   "string": "Compute Price",
+   "type": "selection"
+  },
+  "fixed_price": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Fixed Price",
+   "type": "float"
+  },
+  "percent_price": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Percentage Price",
+   "type": "float"
+  },
+  "price_discount": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Price Discount",
+   "type": "float"
+  },
+  "price_round": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Price Rounding",
+   "type": "float"
+  },
+  "price_surcharge": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Extra Fee",
+   "type": "float"
+  },
+  "price_markup": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Markup",
+   "type": "float"
+  },
+  "price_min_margin": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Min. Price Margin",
+   "type": "float"
+  },
+  "price_max_margin": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Max. Price Margin",
+   "type": "float"
+  },
+  "name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Name",
+   "type": "char"
+  },
+  "price": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Price",
+   "type": "char"
+  },
+  "rule_tip": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Rule Tip",
+   "type": "char"
+  },
+  "create_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Created by",
+   "type": "many2one"
+  },
+  "create_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Created on",
+   "type": "datetime"
+  },
+  "write_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Last Updated by",
+   "type": "many2one"
+  },
+  "write_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Last Updated on",
+   "type": "datetime"
+  }
+ },
+ "stock.quant": {
+  "id": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "ID",
+   "type": "integer"
+  },
+  "display_name": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Display Name",
+   "type": "char"
+  },
+  "product_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "product.product",
+   "required": true,
+   "string": "Product",
+   "type": "many2one"
+  },
+  "product_tmpl_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "product.template",
+   "required": false,
+   "string": "Product Template",
+   "type": "many2one"
+  },
+  "product_uom_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "uom.uom",
+   "required": false,
+   "string": "Unit",
+   "type": "many2one"
+  },
+  "is_favorite": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Favorite",
+   "type": "boolean"
+  },
+  "company_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.company",
+   "required": false,
+   "string": "Company",
+   "type": "many2one"
+  },
+  "location_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "stock.location",
+   "required": true,
+   "string": "Location",
+   "type": "many2one"
+  },
+  "warehouse_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "stock.warehouse",
+   "required": false,
+   "string": "Warehouse",
+   "type": "many2one"
+  },
+  "storage_category_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "stock.storage.category",
+   "required": false,
+   "string": "Storage Category",
+   "type": "many2one"
+  },
+  "cyclic_inventory_frequency": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Inventory Frequency",
+   "type": "integer"
+  },
+  "lot_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "stock.lot",
+   "required": false,
+   "string": "Lot/Serial Number",
+   "type": "many2one"
+  },
+  "lot_properties": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Properties",
+   "type": "properties"
+  },
+  "sn_duplicated": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Duplicated Serial Number",
+   "type": "boolean"
+  },
+  "package_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "stock.package",
+   "required": false,
+   "string": "Package",
+   "type": "many2one"
+  },
+  "owner_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.partner",
+   "required": false,
+   "string": "Owner",
+   "type": "many2one"
+  },
+  "quantity": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Quantity",
+   "type": "float"
+  },
+  "reserved_quantity": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": true,
+   "string": "Reserved Quantity",
+   "type": "float"
+  },
+  "available_quantity": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Available Quantity",
+   "type": "float"
+  },
+  "in_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": true,
+   "string": "Incoming Date",
+   "type": "datetime"
+  },
+  "tracking": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "selection": [
+    [
+     "serial",
+     "By Unique Serial Number"
+    ],
+    [
+     "lot",
+     "By Lots"
+    ],
+    [
+     "none",
+     "By Quantity"
+    ]
+   ],
+   "string": "Tracking",
+   "type": "selection"
+  },
+  "on_hand": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "On Hand",
+   "type": "boolean"
+  },
+  "product_categ_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "product.category",
+   "required": false,
+   "string": "Product Category",
+   "type": "many2one"
+  },
+  "inventory_quantity": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Counted",
+   "type": "float"
+  },
+  "inventory_quantity_auto_apply": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Inventoried Quantity",
+   "type": "float"
+  },
+  "inventory_diff_quantity": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Difference",
+   "type": "float"
+  },
+  "inventory_date": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Scheduled",
+   "type": "date"
+  },
+  "last_count_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Last Count Date",
+   "type": "date"
+  },
+  "inventory_quantity_set": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Inventory Quantity Set",
+   "type": "boolean"
+  },
+  "is_outdated": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Quantity has been moved since last count",
+   "type": "boolean"
+  },
+  "user_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "relation": "res.users",
+   "required": false,
+   "string": "Assigned To",
+   "type": "many2one"
+  },
+  "create_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Created by",
+   "type": "many2one"
+  },
+  "create_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Created on",
+   "type": "datetime"
+  },
+  "write_uid": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.users",
+   "required": false,
+   "string": "Last Updated by",
+   "type": "many2one"
+  },
+  "write_date": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Last Updated on",
+   "type": "datetime"
+  },
+  "value": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Value",
+   "type": "monetary"
+  },
+  "currency_id": {
+   "company_dependent": false,
+   "readonly": true,
+   "relation": "res.currency",
+   "required": false,
+   "string": "Currency",
+   "type": "many2one"
+  },
+  "accounting_date": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Accounting Date",
+   "type": "date"
+  },
+  "cost_method": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "selection": [
+    [
+     "standard",
+     "Standard Price"
+    ],
+    [
+     "fifo",
+     "First In First Out (FIFO)"
+    ],
+    [
+     "average",
+     "Average Cost (AVCO)"
+    ]
+   ],
+   "string": "Cost Method",
+   "type": "selection"
+  },
+  "dummy_id": {
+   "company_dependent": false,
+   "readonly": false,
+   "required": false,
+   "string": "Dummy",
+   "type": "char"
+  },
+  "image_1920": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Image",
+   "type": "binary"
+  },
+  "product_reference_code": {
+   "company_dependent": false,
+   "readonly": true,
+   "required": false,
+   "string": "Product Reference Code",
+   "type": "char"
+  }
+ }
+}

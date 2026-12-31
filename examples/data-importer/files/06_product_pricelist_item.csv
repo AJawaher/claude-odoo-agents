@@ -1,0 +1,5 @@
+id,pricelist_id/id,applied_on,display_applied_on,product_tmpl_id/id,compute_price,base,fixed_price,min_quantity,date_start,date_end
+mig_plitem_revendeurs_0001_10,mig_pricelist_revendeurs,1_product,1_product,mig_product_0001,fixed,list_price,82.000,10,2027-01-01 00:00:00,2027-12-31 23:59:59
+mig_plitem_revendeurs_0002_50,mig_pricelist_revendeurs,1_product,1_product,mig_product_0002,fixed,list_price,11.500,50,2027-01-01 00:00:00,
+mig_plitem_revendeurs_0003_100,mig_pricelist_revendeurs,1_product,1_product,mig_product_0003,fixed,list_price,3.900,100,2027-01-01 00:00:00,2027-12-31 23:59:59
+mig_plitem_revendeurs_0009_20,mig_pricelist_revendeurs,1_product,1_product,mig_product_0009,fixed,list_price,5.900,20,2027-01-01 00:00:00,2027-12-31 23:59:59

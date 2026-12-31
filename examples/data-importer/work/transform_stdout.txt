@@ -1,0 +1,30 @@
+profile.md written
+{
+ "clients_source_rows": 12,
+ "companies_and_individuals_source": 10,
+ "contacts_source": 2,
+ "partners_merged": 1,
+ "partners_rejected": 0,
+ "companies_out": 9,
+ "contacts_out": 2,
+ "articles_source_rows": 10,
+ "products_merged": 1,
+ "products_rejected": 0,
+ "products_out": 9,
+ "products_archived_out": 1,
+ "categories_source_distinct_spellings": 6,
+ "categories_out_new": 4,
+ "categories_reused": [
+  "product.product_category_services"
+ ],
+ "pricelist_source_rows": 5,
+ "pricelists_out": 1,
+ "pricelist_items_out": 4,
+ "pricelist_items_rejected": 1,
+ "stock_source_nonempty": 8,
+ "stock_lines_out": 5,
+ "stock_rejected": 2,
+ "field_issues": 45,
+ "ambiguous_dates": 2
+}
+expected stock qty 2105.0 value 17744.0

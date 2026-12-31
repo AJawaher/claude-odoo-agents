@@ -1,0 +1,2 @@
+source,row,merged_code,into_code,rule,differences,merged_row_notes
+Clients,7,C00104,C00101,same normalised name + phone + same tax ID,"name: kept 'Société Alpha Équipements SARL', dropped 'Société Alpha Equipements'; street: kept '12 Rue des Oliviers', dropped '12 rue des oliviers'",Legacy creation date: 2019-03-15 | Legacy remark: doublon ?

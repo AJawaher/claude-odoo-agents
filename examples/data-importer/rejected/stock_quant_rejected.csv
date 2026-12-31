@@ -1,0 +1,3 @@
+source,row,ref,quantity,reason
+Articles,8,0006,-3,negative initial stock: not imported (rule)
+Articles,10,0008,80,product type 'consu' without inventory tracking (source Type not 'Stockable'): quantity not imported (open question)

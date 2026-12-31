@@ -1,0 +1,3 @@
+id,ref,name,parent_id/id,type,is_company,email,phone,comment
+mig_partner_C00101_A,C00101-A,Ahmed Ben Fictif,mig_partner_C00101,contact,0,a.benfictif@alpha-equip.example,+216 20 000 001,<p>Legacy remark: contact achats</p>
+mig_partner_C00102_A,C00102-A,Salma Exemple,mig_partner_C00102,contact,0,salma@beta-distrib.example,,

@@ -1,0 +1,905 @@
+{
+ "counts": [
+  {
+   "file": "01_product_category.csv",
+   "model": "product.category",
+   "csv_rows": 4,
+   "in_db_by_xmlid": 4,
+   "missing": [],
+   "values_compared": 4
+  },
+  {
+   "file": "02_res_partner_companies.csv",
+   "model": "res.partner",
+   "csv_rows": 9,
+   "in_db_by_xmlid": 9,
+   "missing": [],
+   "values_compared": 117
+  },
+  {
+   "file": "03_res_partner_contacts.csv",
+   "model": "res.partner",
+   "csv_rows": 2,
+   "in_db_by_xmlid": 2,
+   "missing": [],
+   "values_compared": 16
+  },
+  {
+   "file": "04_product_template.csv",
+   "model": "product.template",
+   "csv_rows": 9,
+   "in_db_by_xmlid": 9,
+   "missing": [],
+   "values_compared": 117
+  },
+  {
+   "file": "05_product_pricelist.csv",
+   "model": "product.pricelist",
+   "csv_rows": 1,
+   "in_db_by_xmlid": 1,
+   "missing": [],
+   "values_compared": 2
+  },
+  {
+   "file": "06_product_pricelist_item.csv",
+   "model": "product.pricelist.item",
+   "csv_rows": 4,
+   "in_db_by_xmlid": 4,
+   "missing": [],
+   "values_compared": 40
+  }
+ ],
+ "mismatches": [],
+ "integrity": [
+  {
+   "check": "every contact has an imported parent company",
+   "ok": true,
+   "n": 2
+  },
+  {
+   "check": "every product has a category, a UoM and exactly one sales tax",
+   "ok": true,
+   "n": 9
+  },
+  {
+   "check": "every price-list item points to an imported price list and product",
+   "ok": true,
+   "n": 4
+  },
+  {
+   "check": "price list currency is TND",
+   "ok": true,
+   "n": 1
+  },
+  {
+   "check": "no duplicate partner reference in the database",
+   "ok": true,
+   "n": 11
+  },
+  {
+   "check": "no duplicate product internal reference",
+   "ok": true,
+   "n": 9
+  }
+ ],
+ "stock": {
+  "warehouses": [
+   "WH"
+  ],
+  "lines": [
+   {
+    "ref": "0001",
+    "expected_qty": 120.0,
+    "db_qty": 120.0,
+    "expected_value": 7344.0,
+    "db_value": 7344.0,
+    "ok": true
+   },
+   {
+    "ref": "0002",
+    "expected_qty": 450.0,
+    "db_qty": 450.0,
+    "expected_value": 4005.0,
+    "db_value": 4005.0,
+    "ok": true
+   },
+   {
+    "ref": "0003",
+    "expected_qty": 1200.0,
+    "db_qty": 1200.0,
+    "expected_value": 3300.0,
+    "db_value": 3300.0,
+    "ok": true
+   },
+   {
+    "ref": "0004",
+    "expected_qty": 35.0,
+    "db_qty": 35.0,
+    "expected_value": 1925.0,
+    "db_value": 1925.0,
+    "ok": true
+   },
+   {
+    "ref": "0009",
+    "expected_qty": 300.0,
+    "db_qty": 300.0,
+    "expected_value": 1170.0,
+    "db_value": 1170.0,
+    "ok": true
+   }
+  ],
+  "expected_total_qty": 2105.0,
+  "db_total_qty": 2105.0,
+  "expected_total_value": 17744.0,
+  "db_total_value": 17744.0,
+  "pending_counts_left": 0,
+  "inventory_moves": 20,
+  "rejected_not_in_stock": [
+   {
+    "source": "Articles",
+    "row": "8",
+    "ref": "0006",
+    "quantity": "-3",
+    "reason": "negative initial stock: not imported (rule)"
+   },
+   {
+    "source": "Articles",
+    "row": "10",
+    "ref": "0008",
+    "quantity": "80",
+    "reason": "product type 'consu' without inventory tracking (source Type not 'Stockable'): quantity not imported (open question)"
+   }
+  ],
+  "ok": true
+ },
+ "samples": [
+  {
+   "model": "res.partner",
+   "source_row": 15,
+   "code": "C00109",
+   "into": "",
+   "name": [
+    "شركة النجمة للتجارة",
+    "شركة النجمة للتجارة"
+   ],
+   "email": [
+    "c***@najma.example",
+    "c***@najma.example"
+   ],
+   "phone": [
+    "********109",
+    "********109"
+   ],
+   "city": [
+    "Sfax",
+    "Sfax"
+   ],
+   "credit": [
+    "10 000,000",
+    10000.0
+   ],
+   "parent": [
+    "",
+    ""
+   ]
+  },
+  {
+   "model": "res.partner",
+   "source_row": 4,
+   "code": "C00101",
+   "into": "",
+   "name": [
+    "Société Alpha Équipements SARL",
+    "Société Alpha Équipements SARL"
+   ],
+   "email": [
+    "c***@alpha-equip.example",
+    "c***@alpha-equip.example"
+   ],
+   "phone": [
+    "********101",
+    "********101"
+   ],
+   "city": [
+    "Tunis",
+    "Tunis"
+   ],
+   "credit": [
+    "5 000,000",
+    5000.0
+   ],
+   "parent": [
+    "",
+    ""
+   ]
+  },
+  {
+   "model": "res.partner",
+   "source_row": 12,
+   "code": "C00107",
+   "into": "",
+   "name": [
+    "Zeta Bâtiment",
+    "Zeta Bâtiment"
+   ],
+   "email": [
+    "ze***",
+    "***"
+   ],
+   "phone": [
+    "*****107",
+    "********107"
+   ],
+   "city": [
+    "Ariana",
+    "Ariana"
+   ],
+   "credit": [
+    "8 000",
+    8000.0
+   ],
+   "parent": [
+    "",
+    ""
+   ]
+  },
+  {
+   "model": "res.partner",
+   "source_row": 5,
+   "code": "C00102",
+   "into": "",
+   "name": [
+    "beta distribution",
+    "Beta Distribution"
+   ],
+   "email": [
+    "v***@beta-distrib.example",
+    "v***@beta-distrib.example"
+   ],
+   "phone": [
+    "*****102",
+    "********102"
+   ],
+   "city": [
+    "SFAX",
+    "Sfax"
+   ],
+   "credit": [
+    "12000",
+    12000.0
+   ],
+   "parent": [
+    "",
+    ""
+   ]
+  },
+  {
+   "model": "res.partner",
+   "source_row": 7,
+   "code": "C00104",
+   "into": "C00101",
+   "name": [
+    "Société Alpha Equipements",
+    "Société Alpha Équipements SARL"
+   ],
+   "email": [
+    "c***@alpha-equip.example",
+    "c***@alpha-equip.example"
+   ],
+   "phone": [
+    "********101",
+    "********101"
+   ],
+   "city": [
+    "Tunis",
+    "Tunis"
+   ],
+   "credit": [
+    "5000",
+    5000.0
+   ],
+   "parent": [
+    "",
+    ""
+   ]
+  },
+  {
+   "model": "res.partner",
+   "source_row": 11,
+   "code": "C00102-A",
+   "into": "",
+   "name": [
+    "Sa*** Ex*****",
+    "Sa*** Ex*****"
+   ],
+   "email": [
+    "s***@beta-distrib.example",
+    "s***@beta-distrib.example"
+   ],
+   "phone": [
+    "",
+    ""
+   ],
+   "city": [
+    "",
+    "Sfax"
+   ],
+   "credit": [
+    "",
+    12000.0
+   ],
+   "parent": [
+    "yes",
+    "Beta Distribution"
+   ]
+  },
+  {
+   "model": "res.partner",
+   "source_row": 6,
+   "code": "C00103",
+   "into": "",
+   "name": [
+    "Gamma Services",
+    "Gamma Services"
+   ],
+   "email": [
+    "g***@services.example",
+    "***"
+   ],
+   "phone": [
+    "********103",
+    "********103"
+   ],
+   "city": [
+    "Sousse",
+    "Sousse"
+   ],
+   "credit": [
+    "3,500.00",
+    3500.0
+   ],
+   "parent": [
+    "",
+    ""
+   ]
+  },
+  {
+   "model": "res.partner",
+   "source_row": 8,
+   "code": "C00105",
+   "into": "",
+   "name": [
+    "De*** Né****",
+    "De*** Né****"
+   ],
+   "email": [
+    "***",
+    "***"
+   ],
+   "phone": [
+    "",
+    ""
+   ],
+   "city": [
+    "Nabeul",
+    "Nabeul"
+   ],
+   "credit": [
+    "",
+    0.0
+   ],
+   "parent": [
+    "",
+    ""
+   ]
+  },
+  {
+   "model": "res.partner",
+   "source_row": 9,
+   "code": "C00106",
+   "into": "",
+   "name": [
+    "Epsilon Import Export",
+    "Epsilon Import Export"
+   ],
+   "email": [
+    "i***@epsilon.example",
+    "i***@epsilon.example"
+   ],
+   "phone": [
+    "********106",
+    "********106"
+   ],
+   "city": [
+    "Paris",
+    "Paris"
+   ],
+   "credit": [
+    "",
+    0.0
+   ],
+   "parent": [
+    "",
+    ""
+   ]
+  },
+  {
+   "model": "res.partner",
+   "source_row": 10,
+   "code": "C00101-A",
+   "into": "",
+   "name": [
+    "Ah*** Be* Fi****",
+    "Ah*** Be* Fi****"
+   ],
+   "email": [
+    "a***@alpha-equip.example",
+    "a***@alpha-equip.example"
+   ],
+   "phone": [
+    "********001",
+    "********001"
+   ],
+   "city": [
+    "",
+    "Tunis"
+   ],
+   "credit": [
+    "",
+    5000.0
+   ],
+   "parent": [
+    "yes",
+    "Société Alpha Équipements SARL"
+   ]
+  },
+  {
+   "model": "product.template",
+   "source_row": 4,
+   "ref": "0003",
+   "name": [
+    "Tube PVC Ø20 (3m)",
+    "Tube PVC Ø20 (3m)"
+   ],
+   "price": [
+    "4,200",
+    4.2
+   ],
+   "cost": [
+    "2.75",
+    2.75
+   ],
+   "family": [
+    "Plomberie",
+    "Plomberie"
+   ],
+   "type": [
+    "stockable",
+    "consu/storable=True"
+   ],
+   "unit": [
+    "pce",
+    "Units"
+   ],
+   "tva": [
+    "19",
+    "19%"
+   ],
+   "actif": [
+    "Oui",
+    true
+   ],
+   "stock": [
+    "1 200",
+    1200.0
+   ]
+  },
+  {
+   "model": "product.template",
+   "source_row": 6,
+   "ref": "0002",
+   "name": [
+    "Disjoncteur 16 A",
+    "Disjoncteur 16A"
+   ],
+   "price": [
+    "12.75",
+    12.75
+   ],
+   "cost": [
+    "8.9",
+    8.9
+   ],
+   "family": [
+    "Electricité",
+    "Électricité"
+   ],
+   "type": [
+    "Stockable",
+    "consu/storable=True"
+   ],
+   "unit": [
+    "Pièce",
+    "Units"
+   ],
+   "tva": [
+    "19%",
+    "19%"
+   ],
+   "actif": [
+    "Oui",
+    true
+   ],
+   "stock": [
+    "",
+    450.0
+   ]
+  },
+  {
+   "model": "product.template",
+   "source_row": 3,
+   "ref": "0002",
+   "name": [
+    "Disjoncteur 16A",
+    "Disjoncteur 16A"
+   ],
+   "price": [
+    "12.750",
+    12.75
+   ],
+   "cost": [
+    "8,9",
+    8.9
+   ],
+   "family": [
+    "Electricité",
+    "Électricité"
+   ],
+   "type": [
+    "Stockable",
+    "consu/storable=True"
+   ],
+   "unit": [
+    "Pièce",
+    "Units"
+   ],
+   "tva": [
+    "19%",
+    "19%"
+   ],
+   "actif": [
+    "Oui",
+    true
+   ],
+   "stock": [
+    "450",
+    450.0
+   ]
+  },
+  {
+   "model": "product.template",
+   "source_row": 11,
+   "ref": "0009",
+   "name": [
+    "Lampe LED 12W",
+    "Lampe LED 12W"
+   ],
+   "price": [
+    "6.500",
+    6.5
+   ],
+   "cost": [
+    "3.9",
+    3.9
+   ],
+   "family": [
+    "Électricité",
+    "Électricité"
+   ],
+   "type": [
+    "Stockable",
+    "consu/storable=True"
+   ],
+   "unit": [
+    "Pièce",
+    "Units"
+   ],
+   "tva": [
+    "19%",
+    "19%"
+   ],
+   "actif": [
+    "Oui",
+    true
+   ],
+   "stock": [
+    "300",
+    300.0
+   ]
+  },
+  {
+   "model": "product.template",
+   "source_row": 5,
+   "ref": "0004",
+   "name": [
+    "Robinet mélangeur",
+    "Robinet mélangeur"
+   ],
+   "price": [
+    "",
+    0.0
+   ],
+   "cost": [
+    "55",
+    55.0
+   ],
+   "family": [
+    "Plomberie",
+    "Plomberie"
+   ],
+   "type": [
+    "Stockable",
+    "consu/storable=True"
+   ],
+   "unit": [
+    "Pièce",
+    "Units"
+   ],
+   "tva": [
+    "19%",
+    "19%"
+   ],
+   "actif": [
+    "Oui",
+    true
+   ],
+   "stock": [
+    "35",
+    35.0
+   ]
+  },
+  {
+   "model": "product.template",
+   "source_row": 8,
+   "ref": "0006",
+   "name": [
+    "Peinture blanche 20L",
+    "Peinture blanche 20L"
+   ],
+   "price": [
+    "120,000",
+    120.0
+   ],
+   "cost": [
+    "84",
+    84.0
+   ],
+   "family": [
+    "Peinture",
+    "Peinture"
+   ],
+   "type": [
+    "Stockable",
+    "consu/storable=True"
+   ],
+   "unit": [
+    "Seau",
+    "Units"
+   ],
+   "tva": [
+    "7%",
+    "7%"
+   ],
+   "actif": [
+    "Oui",
+    true
+   ],
+   "stock": [
+    "-3",
+    0.0
+   ]
+  },
+  {
+   "model": "product.template",
+   "source_row": 10,
+   "ref": "0008",
+   "name": [
+    "Vis inox 4x40 (boîte 200)",
+    "Vis inox 4x40 (boîte 200)"
+   ],
+   "price": [
+    "18,9",
+    18.9
+   ],
+   "cost": [
+    "11.3",
+    11.3
+   ],
+   "family": [
+    "Quincaillerie",
+    "Quincaillerie"
+   ],
+   "type": [
+    "Consommable",
+    "consu/storable=False"
+   ],
+   "unit": [
+    "Boîte",
+    "Units"
+   ],
+   "tva": [
+    "19%",
+    "19%"
+   ],
+   "actif": [
+    "Oui",
+    true
+   ],
+   "stock": [
+    "80",
+    0.0
+   ]
+  },
+  {
+   "model": "product.template",
+   "source_row": 2,
+   "ref": "0001",
+   "name": [
+    "Câble électrique 2.5mm² (rouleau 100m)",
+    "Câble électrique 2.5mm² (rouleau 100m)"
+   ],
+   "price": [
+    "89,500",
+    89.5
+   ],
+   "cost": [
+    "61.2",
+    61.2
+   ],
+   "family": [
+    "Electricité",
+    "Électricité"
+   ],
+   "type": [
+    "Stockable",
+    "consu/storable=True"
+   ],
+   "unit": [
+    "Rouleau",
+    "Units"
+   ],
+   "tva": [
+    "19%",
+    "19%"
+   ],
+   "actif": [
+    "Oui",
+    true
+   ],
+   "stock": [
+    "120",
+    120.0
+   ]
+  },
+  {
+   "model": "product.template",
+   "source_row": 9,
+   "ref": "0007",
+   "name": [
+    "Ancien modèle lampe",
+    "Ancien modèle lampe"
+   ],
+   "price": [
+    "9",
+    9.0
+   ],
+   "cost": [
+    "6",
+    6.0
+   ],
+   "family": [
+    "Electricité",
+    "Électricité"
+   ],
+   "type": [
+    "Stockable",
+    "consu/storable=True"
+   ],
+   "unit": [
+    "Pièce",
+    "Units"
+   ],
+   "tva": [
+    "19%",
+    "19%"
+   ],
+   "actif": [
+    "Non",
+    false
+   ],
+   "stock": [
+    "0",
+    0.0
+   ]
+  },
+  {
+   "model": "product.template",
+   "source_row": 7,
+   "ref": "0005",
+   "name": [
+    "Installation sur site (heure)",
+    "Installation sur site (heure)"
+   ],
+   "price": [
+    "45",
+    45.0
+   ],
+   "cost": [
+    "",
+    0.0
+   ],
+   "family": [
+    "Services",
+    "Services"
+   ],
+   "type": [
+    "Service",
+    "service/storable=False"
+   ],
+   "unit": [
+    "Heure",
+    "Hours"
+   ],
+   "tva": [
+    "19%",
+    "19%"
+   ],
+   "actif": [
+    "Oui",
+    true
+   ],
+   "stock": [
+    "",
+    0.0
+   ]
+  }
+ ],
+ "pricelist": [
+  {
+   "product": "[0003] Tube PVC Ø20 (3m)",
+   "fixed_price": 3.9,
+   "min_qty": 100.0,
+   "start_utc": "2026-12-31 23:00:00",
+   "end_utc": "2027-12-31 22:59:59",
+   "start_local": "2027-01-01 00:00",
+   "end_local": "2027-12-31 23:59"
+  },
+  {
+   "product": "[0002] Disjoncteur 16A",
+   "fixed_price": 11.5,
+   "min_qty": 50.0,
+   "start_utc": "2026-12-31 23:00:00",
+   "end_utc": false,
+   "start_local": "2027-01-01 00:00",
+   "end_local": ""
+  },
+  {
+   "product": "[0009] Lampe LED 12W",
+   "fixed_price": 5.9,
+   "min_qty": 20.0,
+   "start_utc": "2026-12-31 23:00:00",
+   "end_utc": "2027-12-31 22:59:59",
+   "start_local": "2027-01-01 00:00",
+   "end_local": "2027-12-31 23:59"
+  },
+  {
+   "product": "[0001] Câble électrique 2.5mm² (rouleau 100m)",
+   "fixed_price": 82.0,
+   "min_qty": 10.0,
+   "start_utc": "2026-12-31 23:00:00",
+   "end_utc": "2027-12-31 22:59:59",
+   "start_local": "2027-01-01 00:00",
+   "end_local": "2027-12-31 23:59"
+  }
+ ]
+}

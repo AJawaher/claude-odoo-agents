@@ -1,0 +1,150 @@
+{
+ "clients_meta": {
+  "sheet": "Clients",
+  "header_row": 3,
+  "blank_rows": [
+   14
+  ],
+  "pre_header": [
+   [
+    1,
+    [
+     "Export ERP Legacy - Clients au 31/12/2026"
+    ]
+   ]
+  ],
+  "merged": [],
+  "columns": [
+   "Code Client",
+   "Raison Sociale",
+   "Type",
+   "Contact",
+   "Email",
+   "Tél",
+   "Adresse",
+   "Ville",
+   "Code Postal",
+   "Pays",
+   "Matricule Fiscal",
+   "Date Création",
+   "Plafond Crédit",
+   "Remarques"
+  ]
+ },
+ "articles_meta": {
+  "sheet": "Articles",
+  "header_row": 1,
+  "blank_rows": [],
+  "pre_header": [],
+  "merged": [],
+  "columns": [
+   "Réf",
+   "Désignation",
+   "Famille",
+   "Type",
+   "Unité",
+   "Prix Vente HT",
+   "Coût",
+   "TVA",
+   "Code Barre",
+   "Stock Initial",
+   "Actif"
+  ]
+ },
+ "pricelist_meta": {
+  "encoding": "cp1252",
+  "delimiter": ";",
+  "columns": [
+   "Réf article",
+   "Liste",
+   "Prix",
+   "Qté min",
+   "Début",
+   "Fin"
+  ],
+  "blank_rows": [],
+  "header_row": 1
+ },
+ "counts": {
+  "clients_source_rows": 12,
+  "companies_and_individuals_source": 10,
+  "contacts_source": 2,
+  "partners_merged": 1,
+  "partners_rejected": 0,
+  "companies_out": 9,
+  "contacts_out": 2,
+  "articles_source_rows": 10,
+  "products_merged": 1,
+  "products_rejected": 0,
+  "products_out": 9,
+  "products_archived_out": 1,
+  "categories_source_distinct_spellings": 6,
+  "categories_out_new": 4,
+  "categories_reused": [
+   "product.product_category_services"
+  ],
+  "pricelist_source_rows": 5,
+  "pricelists_out": 1,
+  "pricelist_items_out": 4,
+  "pricelist_items_rejected": 1,
+  "stock_source_nonempty": 8,
+  "stock_lines_out": 5,
+  "stock_rejected": 2,
+  "field_issues": 45,
+  "ambiguous_dates": 2
+ },
+ "expected_stock": [
+  {
+   "ref": "0001",
+   "qty": 120.0,
+   "cost": 61.2,
+   "value": 7344.0
+  },
+  {
+   "ref": "0002",
+   "qty": 450.0,
+   "cost": 8.9,
+   "value": 4005.0
+  },
+  {
+   "ref": "0003",
+   "qty": 1200.0,
+   "cost": 2.75,
+   "value": 3300.0
+  },
+  {
+   "ref": "0004",
+   "qty": 35.0,
+   "cost": 55.0,
+   "value": 1925.0
+  },
+  {
+   "ref": "0009",
+   "qty": 300.0,
+   "cost": 3.9,
+   "value": 1170.0
+  }
+ ],
+ "expected_stock_total_qty": 2105.0,
+ "expected_stock_total_value": 17744.0,
+ "fuzzy_not_merged": [],
+ "merges": [
+  {
+   "source": "Clients",
+   "row": 7,
+   "merged_code": "C00104",
+   "into_code": "C00101",
+   "rule": "same normalised name + phone + same tax ID",
+   "differences": "name: kept 'Société Alpha Équipements SARL', dropped 'Société Alpha Equipements'; street: kept '12 Rue des Oliviers', dropped '12 rue des oliviers'",
+   "merged_row_notes": "Legacy creation date: 2019-03-15 | Legacy remark: doublon ?"
+  },
+  {
+   "source": "Articles",
+   "row": 6,
+   "ref": "0002",
+   "into_row": 3,
+   "rule": "same reference (first occurrence kept)",
+   "differences": "name: kept 'Disjoncteur 16A', dropped 'Disjoncteur 16 A'; stock: kept 450.0, dropped None"
+  }
+ ]
+}

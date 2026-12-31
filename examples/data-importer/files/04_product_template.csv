@@ -1,0 +1,10 @@
+id,default_code,name,categ_id/id,type,is_storable,uom_id/id,list_price,standard_price,taxes_id/id,barcode,active,sale_ok,purchase_ok
+mig_product_0001,0001,Câble électrique 2.5mm² (rouleau 100m),mig_categ_electricite,consu,1,uom.product_uom_unit,89.500,61.200,account.1_l10n_tn_tax_vat_sale_19,6190000000017,1,1,1
+mig_product_0002,0002,Disjoncteur 16A,mig_categ_electricite,consu,1,uom.product_uom_unit,12.750,8.900,account.1_l10n_tn_tax_vat_sale_19,6190000000024,1,1,1
+mig_product_0003,0003,Tube PVC Ø20 (3m),mig_categ_plomberie,consu,1,uom.product_uom_unit,4.200,2.750,account.1_l10n_tn_tax_vat_sale_19,6190000000031,1,1,1
+mig_product_0004,0004,Robinet mélangeur,mig_categ_plomberie,consu,1,uom.product_uom_unit,0.000,55.000,account.1_l10n_tn_tax_vat_sale_19,,1,1,1
+mig_product_0005,0005,Installation sur site (heure),product.product_category_services,service,0,uom.product_uom_hour,45.000,0.000,account.1_l10n_tn_tax_vat_sale_19,,1,1,1
+mig_product_0006,0006,Peinture blanche 20L,mig_categ_peinture,consu,1,uom.product_uom_unit,120.000,84.000,account.1_l10n_tn_tax_vat_sale_7,6190000000055,1,1,1
+mig_product_0007,0007,Ancien modèle lampe,mig_categ_electricite,consu,1,uom.product_uom_unit,9.000,6.000,account.1_l10n_tn_tax_vat_sale_19,,0,1,1
+mig_product_0008,0008,Vis inox 4x40 (boîte 200),mig_categ_quincaillerie,consu,0,uom.product_uom_unit,18.900,11.300,account.1_l10n_tn_tax_vat_sale_19,6190000000079,1,1,1
+mig_product_0009,0009,Lampe LED 12W,mig_categ_electricite,consu,1,uom.product_uom_unit,6.500,3.900,account.1_l10n_tn_tax_vat_sale_19,6190000000086,1,1,1

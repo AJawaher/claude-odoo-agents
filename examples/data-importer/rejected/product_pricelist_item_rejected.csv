@@ -1,0 +1,2 @@
+source,row,ref,pricelist,price,reason
+tarifs_revendeurs.csv,5,0099,Revendeurs,"10,000",product '0099' does not exist in the Articles sheet

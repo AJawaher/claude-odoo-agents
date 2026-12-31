@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+ <testsuite name="UAT 20261231-1820" tests="5" failures="1" errors="0" skipped="1" timestamp="2026-12-31T17:21:38.622Z">
+  <testcase classname="uat.SO-001" name="SO-001 Confirm a quotation for 2 x Large Cabinet at list price" time="5.12"></testcase>
+  <testcase classname="uat.SO-002" name="SO-002 Confirm a quotation for 3 x Large Cabinet with a 10% line discount" time="5.42"><failure message="E2: expected 1000.00, got 864.00">E1 [passed] expected: 864.00 (3 x 320 x 0.90) | actual: 864.00 (line: qty 3, unit 320, disc 10%)
+E2 [failed] expected: 1000.00 | actual: 864.00</failure></testcase>
+  <testcase classname="uat.SO-003" name="SO-003 Confirm 1 x Large Cabinet and validate its delivery" time="5.05"></testcase>
+  <testcase classname="uat.SO-004" name="SO-004 Salesman cannot access Sales Settings" time="2.63"></testcase>
+  <testcase classname="uat.SO-005" name="SO-005 Create and confirm a quotation (vague expectation)" time="3.82"><skipped message="needs clarification: E1: the system works correctly and the order is processed quickly"/></testcase>
+ </testsuite>
+</testsuites>

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "SO-001",
+    "title": "Confirm a quotation for 2 x Large Cabinet at list price",
+    "user": "admin",
+    "tags": ["sales", "stock", "smoke"],
+    "source_text": "SO-001 (admin): Create a quotation for customer \"Deco Addict\" with 2 x \"Large Cabinet\" at its list price and confirm it. Expected: the order becomes a Sales Order; untaxed amount = 2 x the product's sales price; a delivery order is created for 2 units.",
+    "preconditions": ["Customer 'Deco Addict' exists", "Product 'Large Cabinet' exists with a sales price"],
+    "steps": [
+      { "n": 1, "action": "Open the Sales app (Quotations) and click New" },
+      { "n": 2, "action": "Select customer Deco Addict" },
+      { "n": 3, "action": "Add a product line: Large Cabinet, quantity 2 (price left at list price)" },
+      { "n": 4, "action": "Click Confirm" }
+    ],
+    "expected": [
+      { "id": "E1", "kind": "ui", "check": "Order status bar shows Sales Order", "source_text": "the order becomes a Sales Order", "expect_value": "Sales Order" },
+      { "id": "E2", "kind": "data", "check": "amount_untaxed = 2 x Large Cabinet list_price", "source_text": "untaxed amount = 2 x the product's sales price", "expect_value": "2 x list_price" },
+      { "id": "E3", "kind": "data", "check": "One outgoing delivery (stock.picking) linked to the order with 2 units of Large Cabinet", "source_text": "a delivery order is created for 2 units", "expect_value": "1 delivery, 2.00 units" }
+    ]
+  },
+  {
+    "id": "SO-002",
+    "title": "Confirm a quotation for 3 x Large Cabinet with a 10% line discount",
+    "user": "admin",
+    "tags": ["sales", "discount"],
+    "source_text": "SO-002 (admin): Create a quotation for \"Deco Addict\" with 3 x \"Large Cabinet\" and a 10% discount on the line, confirm it. Expected: untaxed amount equals 3 x price x 0.90. ALSO expected (as written by the business): \"untaxed amount is 1000.00\".",
+    "preconditions": ["Customer 'Deco Addict' exists", "Product 'Large Cabinet' exists", "Discounts on sales order lines are enabled (implied by the scenario; not written by the business). Run 20261231-1820: the setting was OFF; the setup step of the first SO-002 attempt enabled it through res.config.settings (that attempt was then reported blocked by a wrong group xmlid in the script, fixed and rerun)."],
+    "steps": [
+      { "n": 1, "action": "Open the Sales app (Quotations) and click New" },
+      { "n": 2, "action": "Select customer Deco Addict" },
+      { "n": 3, "action": "Add a product line: Large Cabinet, quantity 3, discount 10%" },
+      { "n": 4, "action": "Click Confirm" }
+    ],
+    "expected": [
+      { "id": "E1", "kind": "data", "check": "amount_untaxed = 3 x list_price x 0.90", "source_text": "untaxed amount equals 3 x price x 0.90", "expect_value": "3 x list_price x 0.90" },
+      { "id": "E2", "kind": "data", "check": "amount_untaxed = 1000.00", "source_text": "untaxed amount is 1000.00", "expect_value": "1000.00", "conflict_note": "Contradicts E1 unless list_price = 370.37. Checked exactly as written." }
+    ]
+  },
+  {
+    "id": "SO-003",
+    "title": "Confirm 1 x Large Cabinet and validate its delivery",
+    "user": "admin",
+    "tags": ["sales", "stock"],
+    "source_text": "SO-003 (admin): Confirm a quotation for 1 x \"Large Cabinet\", then validate its delivery. Expected: delivery is Done; the sales line delivered quantity is 1; the order shows as fully delivered.",
+    "preconditions": ["A customer (the business did not name one; Deco Addict is used as in the other scenarios)", "Large Cabinet has at least 1 unit on hand"],
+    "steps": [
+      { "n": 1, "action": "Open the Sales app (Quotations) and click New" },
+      { "n": 2, "action": "Select customer Deco Addict" },
+      { "n": 3, "action": "Add a product line: Large Cabinet, quantity 1" },
+      { "n": 4, "action": "Click Confirm" },
+      { "n": 5, "action": "Open the Delivery smart button" },
+      { "n": 6, "action": "Click Validate on the delivery" },
+      { "n": 7, "action": "Go back to the sales order (breadcrumb)" }
+    ],
+    "expected": [
+      { "id": "E1", "kind": "ui", "check": "Delivery status bar shows Done (and picking state = done)", "source_text": "delivery is Done", "expect_value": "Done" },
+      { "id": "E2", "kind": "data", "check": "sale.order.line qty_delivered = 1", "source_text": "the sales line delivered quantity is 1", "expect_value": "1.00" },
+      { "id": "E3", "kind": "ui", "check": "Order shows as fully delivered: sale.order delivery_status = 'full' (Fully Delivered), Delivered column on the line shows 1.00", "source_text": "the order shows as fully delivered", "expect_value": "full / Fully Delivered" }
+    ]
+  },
+  {
+    "id": "SO-004",
+    "title": "Salesman cannot access Sales Settings",
+    "user": "salesman",
+    "tags": ["sales", "security", "negative"],
+    "source_text": "SO-004 (salesman = demo user): Open Sales > Configuration > Settings. Expected: the user cannot access the Settings (menu not visible or access refused).",
+    "preconditions": ["User demo (Marc Demo) is a regular sales user"],
+    "steps": [
+      { "n": 1, "action": "Open the Sales app" },
+      { "n": 2, "action": "Open Configuration > Settings (expected to be impossible)" }
+    ],
+    "expected": [
+      { "id": "E1", "kind": "negative", "check": "Sales > Configuration > Settings is not visible, or opening it is refused with an access error; the settings form never opens", "source_text": "the user cannot access the Settings (menu not visible or access refused)", "expect_value": "menu not visible or access refused" }
+    ]
+  },
+  {
+    "id": "SO-005",
+    "title": "Create and confirm a quotation (vague expectation)",
+    "user": "admin",
+    "tags": ["sales"],
+    "source_text": "SO-005 (admin): Create and confirm a quotation for \"Deco Addict\". Expected: \"the system works correctly and the order is processed quickly\".",
+    "preconditions": ["Customer 'Deco Addict' exists", "A product to sell (the business did not name one; Large Cabinet x1 is used)"],
+    "steps": [
+      { "n": 1, "action": "Open the Sales app (Quotations) and click New" },
+      { "n": 2, "action": "Select customer Deco Addict" },
+      { "n": 3, "action": "Add a product line: Large Cabinet, quantity 1 (product not specified by the business)" },
+      { "n": 4, "action": "Click Confirm" }
+    ],
+    "expected": [
+      { "id": "E1", "kind": "ui", "check": "the system works correctly and the order is processed quickly", "source_text": "the system works correctly and the order is processed quickly", "expect_value": "not testable as written", "needs_clarification": true,
+        "proposal": "Proposed precise version: (a) after Confirm the status bar shows Sales Order, (b) no error dialog, console error or failed RPC during the scenario, (c) the Confirm click completes in under N seconds (for example 5 s) on this environment." }
+    ]
+  }
+]

@@ -1,0 +1,470 @@
+{
+  "run": {
+    "runId": "20261231-1820",
+    "tag": "[UAT-20261231-1820]",
+    "date": "2026-12-31T17:21:38.622Z",
+    "url": "http://localhost:8096",
+    "db": "uat_demo_test",
+    "odoo_version": "19.0+e",
+    "selection": {
+      "only": "SO-002",
+      "tag": null
+    },
+    "reruns": [
+      {
+        "date": "2026-12-31T17:21:38.622Z",
+        "runId": "20261231-1820",
+        "scenarios": [
+          "SO-002"
+        ]
+      }
+    ],
+    "first_date": "2026-12-31T17:20:34.056Z"
+  },
+  "summary": {
+    "total": 5,
+    "passed": 3,
+    "failed": 1,
+    "blocked": 0,
+    "script_error": 0,
+    "needs_clarification": 1,
+    "flaky": 0
+  },
+  "scenarios": [
+    {
+      "id": "SO-001",
+      "title": "Confirm a quotation for 2 x Large Cabinet at list price",
+      "user": "admin",
+      "attempt": 1,
+      "started": "2026-12-31T17:20:16.481Z",
+      "status": "passed",
+      "duration_ms": 5119,
+      "steps": [
+        {
+          "n": 1,
+          "action": "Open the Sales app (Quotations) and click New",
+          "status": "passed",
+          "ms": 663,
+          "screenshot": "evidence/SO-001/step-01.png"
+        },
+        {
+          "n": 2,
+          "action": "Select customer Deco Addict [UAT-20261231-1820]",
+          "status": "passed",
+          "ms": 673,
+          "screenshot": "evidence/SO-001/step-02.png"
+        },
+        {
+          "n": 3,
+          "action": "Add a product line: Large Cabinet, quantity 2",
+          "status": "passed",
+          "ms": 1349,
+          "screenshot": "evidence/SO-001/step-03.png"
+        },
+        {
+          "n": 4,
+          "action": "Click Confirm",
+          "status": "passed",
+          "ms": 350,
+          "screenshot": "evidence/SO-001/step-04.png"
+        }
+      ],
+      "expected": [
+        {
+          "id": "E1",
+          "check": "Order status bar shows Sales Order",
+          "kind": "ui",
+          "source_text": "the order becomes a Sales Order",
+          "expected": "Sales Order",
+          "status": "passed",
+          "actual": "Sales Order",
+          "evidence": "evidence/SO-001/expect-E1.png"
+        },
+        {
+          "id": "E2",
+          "check": "amount_untaxed = 2 x Large Cabinet list_price",
+          "kind": "data",
+          "source_text": "untaxed amount = 2 x the product's sales price",
+          "expected": "640.00 (2 x 320)",
+          "status": "passed",
+          "actual": "640.00",
+          "evidence": "evidence/SO-001/expect-E2.png"
+        },
+        {
+          "id": "E3",
+          "check": "One outgoing delivery (stock.picking) linked to the order with 2 units of Large Cabinet",
+          "kind": "data",
+          "source_text": "a delivery order is created for 2 units",
+          "expected": "1 delivery, 2.00 units",
+          "status": "passed",
+          "actual": "1 delivery(ies) WH/OUT/00013 [assigned], 2.00 units of Large Cabinet",
+          "evidence": "evidence/SO-001/expect-E3.png"
+        }
+      ],
+      "console": [],
+      "network": [],
+      "dialogs": [],
+      "records": [
+        {
+          "model": "sale.order",
+          "id": 26,
+          "name": "S00026"
+        },
+        {
+          "model": "stock.picking",
+          "id": 19,
+          "name": "WH/OUT/00013"
+        }
+      ],
+      "notes": [
+        "Precondition held: product 'Large Cabinet' id 20, list price 320, on hand 500, customer taxes []",
+        "Precondition NOT held: no customer named exactly 'Deco Addict' in this database (Odoo 19 demo data has no such partner). Created/used 'Deco Addict [UAT-20261231-1820]' (res.partner id 49)."
+      ],
+      "source_text": "SO-001 (admin): Create a quotation for customer \"Deco Addict\" with 2 x \"Large Cabinet\" at its list price and confirm it. Expected: the order becomes a Sales Order; untaxed amount = 2 x the product's sales price; a delivery order is created for 2 units.",
+      "preconditions": [
+        "Customer 'Deco Addict' exists",
+        "Product 'Large Cabinet' exists with a sales price"
+      ],
+      "clarification": []
+    },
+    {
+      "id": "SO-002",
+      "title": "Confirm a quotation for 3 x Large Cabinet with a 10% line discount",
+      "user": "admin",
+      "attempt": 1,
+      "started": "2026-12-31T17:21:33.165Z",
+      "status": "failed",
+      "reason": "E2: expected 1000.00, got 864.00",
+      "duration_ms": 5418,
+      "steps": [
+        {
+          "n": 1,
+          "action": "Open the Sales app (Quotations) and click New",
+          "status": "passed",
+          "ms": 654,
+          "screenshot": "evidence/SO-002/step-01.png"
+        },
+        {
+          "n": 2,
+          "action": "Select customer Deco Addict [UAT-20261231-1820]",
+          "status": "passed",
+          "ms": 674,
+          "screenshot": "evidence/SO-002/step-02.png"
+        },
+        {
+          "n": 3,
+          "action": "Add a product line: Large Cabinet, quantity 3, discount 10%",
+          "status": "passed",
+          "ms": 1630,
+          "screenshot": "evidence/SO-002/step-03.png"
+        },
+        {
+          "n": 4,
+          "action": "Click Confirm",
+          "status": "passed",
+          "ms": 348,
+          "screenshot": "evidence/SO-002/step-04.png"
+        }
+      ],
+      "expected": [
+        {
+          "id": "E1",
+          "check": "amount_untaxed = 3 x list_price x 0.90",
+          "kind": "data",
+          "source_text": "untaxed amount equals 3 x price x 0.90",
+          "expected": "864.00 (3 x 320 x 0.90)",
+          "status": "passed",
+          "actual": "864.00 (line: qty 3, unit 320, disc 10%)",
+          "evidence": "evidence/SO-002/expect-E1.png"
+        },
+        {
+          "id": "E2",
+          "check": "amount_untaxed = 1000.00",
+          "kind": "data",
+          "source_text": "untaxed amount is 1000.00",
+          "expected": "1000.00",
+          "status": "failed",
+          "actual": "864.00",
+          "note": "Inconsistent with E1 at the current list price 320 (3 x 320 x 0.90 = 864.00). Both can only hold if the list price were 370.37 (not a round price). Likely a scenario-writing error; see clarification questions.",
+          "evidence": "evidence/SO-002/expect-E2.png"
+        }
+      ],
+      "console": [],
+      "network": [],
+      "dialogs": [],
+      "records": [
+        {
+          "model": "sale.order",
+          "id": 29,
+          "name": "S00029"
+        }
+      ],
+      "notes": [
+        "Precondition held: product 'Large Cabinet' id 20, list price 320, on hand 499, customer taxes []",
+        "Precondition NOT held: no customer named exactly 'Deco Addict' in this database (Odoo 19 demo data has no such partner). Created/used 'Deco Addict [UAT-20261231-1820]' (res.partner id 49).",
+        "Precondition held: Sales setting \"Discounts\" is enabled"
+      ],
+      "source_text": "SO-002 (admin): Create a quotation for \"Deco Addict\" with 3 x \"Large Cabinet\" and a 10% discount on the line, confirm it. Expected: untaxed amount equals 3 x price x 0.90. ALSO expected (as written by the business): \"untaxed amount is 1000.00\".",
+      "preconditions": [
+        "Customer 'Deco Addict' exists",
+        "Product 'Large Cabinet' exists",
+        "Discounts on sales order lines are enabled (implied by the scenario; not written by the business). Run 20261231-1820: the setting was OFF; the setup step of the first SO-002 attempt enabled it through res.config.settings (that attempt was then reported blocked by a wrong group xmlid in the script, fixed and rerun)."
+      ],
+      "clarification": [
+        {
+          "id": "E2",
+          "check": "amount_untaxed = 1000.00",
+          "conflict_note": "Contradicts E1 unless list_price = 370.37. Checked exactly as written."
+        }
+      ],
+      "rerun_at": "2026-12-31T17:21:38.622Z",
+      "rerun_id": "20261231-1820"
+    },
+    {
+      "id": "SO-003",
+      "title": "Confirm 1 x Large Cabinet and validate its delivery",
+      "user": "admin",
+      "attempt": 1,
+      "started": "2026-12-31T17:20:22.503Z",
+      "status": "passed",
+      "duration_ms": 5051,
+      "steps": [
+        {
+          "n": 1,
+          "action": "Open the Sales app (Quotations) and click New",
+          "status": "passed",
+          "ms": 585,
+          "screenshot": "evidence/SO-003/step-01.png"
+        },
+        {
+          "n": 2,
+          "action": "Select customer Deco Addict [UAT-20261231-1820]",
+          "status": "passed",
+          "ms": 652,
+          "screenshot": "evidence/SO-003/step-02.png"
+        },
+        {
+          "n": 3,
+          "action": "Add a product line: Large Cabinet, quantity 1",
+          "status": "passed",
+          "ms": 1346,
+          "screenshot": "evidence/SO-003/step-03.png"
+        },
+        {
+          "n": 4,
+          "action": "Click Confirm",
+          "status": "passed",
+          "ms": 353,
+          "screenshot": "evidence/SO-003/step-04.png"
+        },
+        {
+          "n": 5,
+          "action": "Open the Delivery smart button",
+          "status": "passed",
+          "ms": 257,
+          "screenshot": "evidence/SO-003/step-05.png"
+        },
+        {
+          "n": 6,
+          "action": "Click Validate on the delivery",
+          "status": "passed",
+          "ms": 306,
+          "screenshot": "evidence/SO-003/step-06.png"
+        },
+        {
+          "n": 7,
+          "action": "Go back to the sales order (breadcrumb)",
+          "status": "passed",
+          "ms": 400,
+          "screenshot": "evidence/SO-003/step-07.png"
+        }
+      ],
+      "expected": [
+        {
+          "id": "E1",
+          "check": "Delivery status bar shows Done (and picking state = done)",
+          "kind": "ui",
+          "source_text": "delivery is Done",
+          "expected": "Done / done",
+          "status": "passed",
+          "actual": "status bar \"Done\", state=done",
+          "evidence": "evidence/SO-003/expect-E1.png"
+        },
+        {
+          "id": "E2",
+          "check": "sale.order.line qty_delivered = 1",
+          "kind": "data",
+          "source_text": "the sales line delivered quantity is 1",
+          "expected": "1.00",
+          "status": "passed",
+          "actual": "qty_delivered = 1.00",
+          "evidence": "evidence/SO-003/expect-E2.png"
+        },
+        {
+          "id": "E3",
+          "check": "Order shows as fully delivered: sale.order delivery_status = 'full' (Fully Delivered), Delivered column on the line shows 1.00",
+          "kind": "ui",
+          "source_text": "the order shows as fully delivered",
+          "expected": "delivery_status = full; Delivered column 1.00",
+          "status": "passed",
+          "actual": "delivery_status=full; form: (delivery_status not displayed on the order form); Delivered column \"1.00\"",
+          "evidence": "evidence/SO-003/expect-E3.png"
+        }
+      ],
+      "console": [],
+      "network": [],
+      "dialogs": [],
+      "records": [
+        {
+          "model": "sale.order",
+          "id": 27,
+          "name": "S00027"
+        },
+        {
+          "model": "stock.picking",
+          "id": 20,
+          "name": "WH/OUT/00014"
+        }
+      ],
+      "notes": [
+        "Precondition held: product 'Large Cabinet' id 20, list price 320, on hand 500, customer taxes []",
+        "Precondition NOT held: no customer named exactly 'Deco Addict' in this database (Odoo 19 demo data has no such partner). Created/used 'Deco Addict [UAT-20261231-1820]' (res.partner id 49).",
+        "Delivery WH/OUT/00014 state before validation: assigned"
+      ],
+      "source_text": "SO-003 (admin): Confirm a quotation for 1 x \"Large Cabinet\", then validate its delivery. Expected: delivery is Done; the sales line delivered quantity is 1; the order shows as fully delivered.",
+      "preconditions": [
+        "A customer (the business did not name one; Deco Addict is used as in the other scenarios)",
+        "Large Cabinet has at least 1 unit on hand"
+      ],
+      "clarification": []
+    },
+    {
+      "id": "SO-004",
+      "title": "Salesman cannot access Sales Settings",
+      "user": "salesman",
+      "attempt": 1,
+      "started": "2026-12-31T17:20:27.556Z",
+      "status": "passed",
+      "duration_ms": 2629,
+      "steps": [
+        {
+          "n": 1,
+          "action": "Open the Sales app",
+          "status": "passed",
+          "ms": 437,
+          "screenshot": "evidence/SO-004/step-01.png"
+        },
+        {
+          "n": 2,
+          "action": "Open Configuration > Settings (expected to be impossible)",
+          "status": "passed",
+          "ms": 6,
+          "screenshot": "evidence/SO-004/step-02.png"
+        }
+      ],
+      "expected": [
+        {
+          "id": "E1",
+          "check": "Sales > Configuration > Settings is not visible, or opening it is refused with an access error; the settings form never opens",
+          "kind": "negative",
+          "source_text": "the user cannot access the Settings (menu not visible or access refused)",
+          "expected": "menu not visible or access refused; settings form not opened; nothing changed",
+          "status": "passed",
+          "actual": "Sales menus visible: [Orders | To Invoice | Products]; Configuration visible: false; Settings item visible: false; settings form opened: false; error dialog: none; system parameters unchanged: true",
+          "evidence": "evidence/SO-004/expect-E1.png"
+        }
+      ],
+      "console": [],
+      "network": [],
+      "dialogs": [],
+      "records": [],
+      "notes": [
+        "User groups (as seen by the user): {\"base.group_system\":false,\"sales_team.group_sale_manager\":false,\"sales_team.group_sale_salesman\":true}"
+      ],
+      "source_text": "SO-004 (salesman = demo user): Open Sales > Configuration > Settings. Expected: the user cannot access the Settings (menu not visible or access refused).",
+      "preconditions": [
+        "User demo (Marc Demo) is a regular sales user"
+      ],
+      "clarification": []
+    },
+    {
+      "id": "SO-005",
+      "title": "Create and confirm a quotation (vague expectation)",
+      "user": "admin",
+      "attempt": 1,
+      "started": "2026-12-31T17:20:30.186Z",
+      "status": "needs_clarification",
+      "reason": "E1: the system works correctly and the order is processed quickly",
+      "duration_ms": 3820,
+      "steps": [
+        {
+          "n": 1,
+          "action": "Open the Sales app (Quotations) and click New",
+          "status": "passed",
+          "ms": 652,
+          "screenshot": "evidence/SO-005/step-01.png"
+        },
+        {
+          "n": 2,
+          "action": "Select customer Deco Addict [UAT-20261231-1820]",
+          "status": "passed",
+          "ms": 661,
+          "screenshot": "evidence/SO-005/step-02.png"
+        },
+        {
+          "n": 3,
+          "action": "Add a product line: Large Cabinet, quantity 1",
+          "status": "passed",
+          "ms": 1332,
+          "screenshot": "evidence/SO-005/step-03.png"
+        },
+        {
+          "n": 4,
+          "action": "Click Confirm",
+          "status": "passed",
+          "ms": 348,
+          "screenshot": "evidence/SO-005/step-04.png"
+        }
+      ],
+      "expected": [
+        {
+          "id": "E1",
+          "check": "the system works correctly and the order is processed quickly",
+          "kind": "ui",
+          "source_text": "the system works correctly and the order is processed quickly",
+          "expected": "(no measurable criterion)",
+          "status": "needs_clarification",
+          "needs_clarification": true,
+          "actual": "Observed: status bar \"Sales Order\"; Confirm took 341 ms; 0 error dialog(s), 0 console error(s), 0 failed RPC(s). Not judged pass/fail.",
+          "evidence": "evidence/SO-005/expect-E1.png"
+        }
+      ],
+      "console": [],
+      "network": [],
+      "dialogs": [],
+      "records": [
+        {
+          "model": "sale.order",
+          "id": 28,
+          "name": "S00028"
+        }
+      ],
+      "notes": [
+        "Precondition held: product 'Large Cabinet' id 20, list price 320, on hand 499, customer taxes []",
+        "Precondition NOT held: no customer named exactly 'Deco Addict' in this database (Odoo 19 demo data has no such partner). Created/used 'Deco Addict [UAT-20261231-1820]' (res.partner id 49)."
+      ],
+      "source_text": "SO-005 (admin): Create and confirm a quotation for \"Deco Addict\". Expected: \"the system works correctly and the order is processed quickly\".",
+      "preconditions": [
+        "Customer 'Deco Addict' exists",
+        "A product to sell (the business did not name one; Large Cabinet x1 is used)"
+      ],
+      "clarification": [
+        {
+          "id": "E1",
+          "check": "the system works correctly and the order is processed quickly",
+          "proposal": "Proposed precise version: (a) after Confirm the status bar shows Sales Order, (b) no error dialog, console error or failed RPC during the scenario, (c) the Confirm click completes in under N seconds (for example 5 s) on this environment."
+        }
+      ]
+    }
+  ]
+}

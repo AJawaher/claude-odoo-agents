@@ -1,0 +1,115 @@
+<!doctype html><html><head><meta charset="utf-8"><title>UAT report 20261231-1820</title><style>
+body{font:14px/1.45 "Segoe UI",Arial,sans-serif;margin:24px;color:#222;max-width:1400px}
+h1{margin:0 0 8px}.muted{color:#777}.err{color:#b00020}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px}.bar div{padding:10px 16px;border-radius:8px;background:#f2f2f2;font-weight:600}
+.bar .passed{background:#e3f4e6}.bar .failed{background:#fde4e4}.bar .blocked{background:#fff1d6}.bar .needs_clarification{background:#e6ecfb}.bar .script_error{background:#f0e0f7}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{background:#fafafa;cursor:pointer}
+.b{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#fff;background:#888;white-space:nowrap}
+.b.passed{background:#2e7d32}.b.failed{background:#c62828}.b.blocked{background:#ef6c00}.b.needs_clarification{background:#3949ab}.b.script_error{background:#8e24aa}.b.not_run{background:#9e9e9e}
+section{border-top:2px solid #eee;padding-top:8px;margin-top:24px}blockquote{margin:8px 0;padding:8px 12px;background:#fafafa;border-left:4px solid #714B67}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}figure{margin:0;border:1px solid #ddd;border-radius:6px;padding:6px}figure img{width:100%}
+img.th{width:220px}pre{background:#f7f7f7;padding:8px;white-space:pre-wrap;font-size:12px}
+</style></head><body>
+<h1>UAT report</h1>
+<p class="muted">Run 20261231-1820 (records tagged <code>[UAT-20261231-1820]</code>) | 2026-12-31T17:20:34.056Z (partial reruns: SO-002 at 2026-12-31T17:21:38.622Z) | database <b>uat_demo_test</b> at http://localhost:8096 | Odoo 19.0+e</p>
+<div class="bar"><div>Total 5</div><div class="passed">Passed 3</div><div class="failed">Failed 1</div><div class="blocked">Blocked 0</div><div>Flaky 0</div><div class="needs_clarification">Needs clarification 1</div><div class="script_error">Script errors 0</div></div>
+<table id="t"><thead><tr><th>ID</th><th>Title</th><th>User</th><th data-sort="status">Status (click to sort)</th><th>Why</th><th>Time</th></tr></thead><tbody><tr data-order="4"><td><a href="#SO-001">SO-001</a></td><td>Confirm a quotation for 2 x Large Cabinet at list price</td><td>admin</td><td><span class="b passed">passed</span></td><td></td><td>5.1 s</td></tr><tr data-order="0"><td><a href="#SO-002">SO-002</a></td><td>Confirm a quotation for 3 x Large Cabinet with a 10% line discount</td><td>admin</td><td><span class="b failed">failed</span></td><td>E2: expected 1000.00, got 864.00</td><td>5.4 s</td></tr><tr data-order="4"><td><a href="#SO-003">SO-003</a></td><td>Confirm 1 x Large Cabinet and validate its delivery</td><td>admin</td><td><span class="b passed">passed</span></td><td></td><td>5.1 s</td></tr><tr data-order="4"><td><a href="#SO-004">SO-004</a></td><td>Salesman cannot access Sales Settings</td><td>salesman</td><td><span class="b passed">passed</span></td><td></td><td>2.6 s</td></tr><tr data-order="3"><td><a href="#SO-005">SO-005</a></td><td>Create and confirm a quotation (vague expectation)</td><td>admin</td><td><span class="b needs_clarification">needs clarification</span></td><td>E1: the system works correctly and the order is processed quickly</td><td>3.8 s</td></tr></tbody></table>
+
+<section id="SO-001"><h2>SO-001 - Confirm a quotation for 2 x Large Cabinet at list price <span class="b passed">passed</span></h2>
+<p class="muted">User: admin | attempt 1 | 5.1 s</p>
+<blockquote>SO-001 (admin): Create a quotation for customer &quot;Deco Addict&quot; with 2 x &quot;Large Cabinet&quot; at its list price and confirm it. Expected: the order becomes a Sales Order; untaxed amount = 2 x the product's sales price; a delivery order is created for 2 units.</blockquote>
+
+
+<h3>Preconditions (as normalised)</h3><ul><li>Customer 'Deco Addict' exists</li><li>Product 'Large Cabinet' exists with a sales price</li></ul>
+<h3>Preconditions and notes</h3><ul><li>Precondition held: product 'Large Cabinet' id 20, list price 320, on hand 500, customer taxes []</li><li>Precondition NOT held: no customer named exactly 'Deco Addict' in this database (Odoo 19 demo data has no such partner). Created/used 'Deco Addict [UAT-20261231-1820]' (res.partner id 49).</li></ul>
+
+<h3>Expected results</h3>
+<table><tr><th>ID</th><th>Kind</th><th>Check (business wording)</th><th>Expected</th><th>Actual</th><th>Status</th><th>Evidence</th></tr>
+<tr><td>E1</td><td>ui</td><td>Order status bar shows Sales Order<br><span class="muted">"the order becomes a Sales Order"</span></td><td>Sales Order</td><td>Sales Order</td><td><span class="b passed">passed</span></td><td><a href="evidence/SO-001/expect-E1.png"><img class="th" src="evidence/SO-001/expect-E1.png"></a></td></tr><tr><td>E2</td><td>data</td><td>amount_untaxed = 2 x Large Cabinet list_price<br><span class="muted">"untaxed amount = 2 x the product's sales price"</span></td><td>640.00 (2 x 320)</td><td>640.00</td><td><span class="b passed">passed</span></td><td><a href="evidence/SO-001/expect-E2.png"><img class="th" src="evidence/SO-001/expect-E2.png"></a></td></tr><tr><td>E3</td><td>data</td><td>One outgoing delivery (stock.picking) linked to the order with 2 units of Large Cabinet<br><span class="muted">"a delivery order is created for 2 units"</span></td><td>1 delivery, 2.00 units</td><td>1 delivery(ies) WH/OUT/00013 [assigned], 2.00 units of Large Cabinet</td><td><span class="b passed">passed</span></td><td><a href="evidence/SO-001/expect-E3.png"><img class="th" src="evidence/SO-001/expect-E3.png"></a></td></tr>
+</table>
+<h3>Steps</h3>
+<div class="steps"><figure><a href="evidence/SO-001/step-01.png"><img src="evidence/SO-001/step-01.png"></a><figcaption><b>1.</b> Open the Sales app (Quotations) and click New <span class="b passed">passed</span> <span class="muted">663 ms</span></figcaption></figure><figure><a href="evidence/SO-001/step-02.png"><img src="evidence/SO-001/step-02.png"></a><figcaption><b>2.</b> Select customer Deco Addict [UAT-20261231-1820] <span class="b passed">passed</span> <span class="muted">673 ms</span></figcaption></figure><figure><a href="evidence/SO-001/step-03.png"><img src="evidence/SO-001/step-03.png"></a><figcaption><b>3.</b> Add a product line: Large Cabinet, quantity 2 <span class="b passed">passed</span> <span class="muted">1349 ms</span></figcaption></figure><figure><a href="evidence/SO-001/step-04.png"><img src="evidence/SO-001/step-04.png"></a><figcaption><b>4.</b> Click Confirm <span class="b passed">passed</span> <span class="muted">350 ms</span></figcaption></figure></div>
+
+
+<h3>Console and network errors</h3><p class="muted">None captured.</p>
+<h3>Records created</h3><ul><li>sale.order #26 S00026</li><li>stock.picking #19 WH/OUT/00013</li></ul>
+</section>
+<section id="SO-002"><h2>SO-002 - Confirm a quotation for 3 x Large Cabinet with a 10% line discount <span class="b failed">failed</span></h2>
+<p class="muted">User: admin | attempt 1 | 5.4 s</p>
+<blockquote>SO-002 (admin): Create a quotation for &quot;Deco Addict&quot; with 3 x &quot;Large Cabinet&quot; and a 10% discount on the line, confirm it. Expected: untaxed amount equals 3 x price x 0.90. ALSO expected (as written by the business): &quot;untaxed amount is 1000.00&quot;.</blockquote>
+<p><b>Why:</b> E2: expected 1000.00, got 864.00</p>
+<p class="muted">Rerun on 2026-12-31T17:21:38.622Z (partial rerun, merged into this report).</p>
+<h3>Preconditions (as normalised)</h3><ul><li>Customer 'Deco Addict' exists</li><li>Product 'Large Cabinet' exists</li><li>Discounts on sales order lines are enabled (implied by the scenario; not written by the business). Run 20261231-1820: the setting was OFF; the setup step of the first SO-002 attempt enabled it through res.config.settings (that attempt was then reported blocked by a wrong group xmlid in the script, fixed and rerun).</li></ul>
+<h3>Preconditions and notes</h3><ul><li>Precondition held: product 'Large Cabinet' id 20, list price 320, on hand 499, customer taxes []</li><li>Precondition NOT held: no customer named exactly 'Deco Addict' in this database (Odoo 19 demo data has no such partner). Created/used 'Deco Addict [UAT-20261231-1820]' (res.partner id 49).</li><li>Precondition held: Sales setting &quot;Discounts&quot; is enabled</li></ul>
+<h3>Clarification needed</h3><ul><li><b>E2</b> amount_untaxed = 1000.00 - Contradicts E1 unless list_price = 370.37. Checked exactly as written.</li></ul>
+<h3>Expected results</h3>
+<table><tr><th>ID</th><th>Kind</th><th>Check (business wording)</th><th>Expected</th><th>Actual</th><th>Status</th><th>Evidence</th></tr>
+<tr><td>E1</td><td>data</td><td>amount_untaxed = 3 x list_price x 0.90<br><span class="muted">"untaxed amount equals 3 x price x 0.90"</span></td><td>864.00 (3 x 320 x 0.90)</td><td>864.00 (line: qty 3, unit 320, disc 10%)</td><td><span class="b passed">passed</span></td><td><a href="evidence/SO-002/expect-E1.png"><img class="th" src="evidence/SO-002/expect-E1.png"></a></td></tr><tr><td>E2</td><td>data</td><td>amount_untaxed = 1000.00<br><span class="muted">"untaxed amount is 1000.00"</span></td><td>1000.00</td><td>864.00<br><span class="muted">Inconsistent with E1 at the current list price 320 (3 x 320 x 0.90 = 864.00). Both can only hold if the list price were 370.37 (not a round price). Likely a scenario-writing error; see clarification questions.</span></td><td><span class="b failed">failed</span></td><td><a href="evidence/SO-002/expect-E2.png"><img class="th" src="evidence/SO-002/expect-E2.png"></a></td></tr>
+</table>
+<h3>Steps</h3>
+<div class="steps"><figure><a href="evidence/SO-002/step-01.png"><img src="evidence/SO-002/step-01.png"></a><figcaption><b>1.</b> Open the Sales app (Quotations) and click New <span class="b passed">passed</span> <span class="muted">654 ms</span></figcaption></figure><figure><a href="evidence/SO-002/step-02.png"><img src="evidence/SO-002/step-02.png"></a><figcaption><b>2.</b> Select customer Deco Addict [UAT-20261231-1820] <span class="b passed">passed</span> <span class="muted">674 ms</span></figcaption></figure><figure><a href="evidence/SO-002/step-03.png"><img src="evidence/SO-002/step-03.png"></a><figcaption><b>3.</b> Add a product line: Large Cabinet, quantity 3, discount 10% <span class="b passed">passed</span> <span class="muted">1630 ms</span></figcaption></figure><figure><a href="evidence/SO-002/step-04.png"><img src="evidence/SO-002/step-04.png"></a><figcaption><b>4.</b> Click Confirm <span class="b passed">passed</span> <span class="muted">348 ms</span></figcaption></figure></div>
+
+
+<h3>Console and network errors</h3><p class="muted">None captured.</p>
+<h3>Records created</h3><ul><li>sale.order #29 S00029</li></ul>
+</section>
+<section id="SO-003"><h2>SO-003 - Confirm 1 x Large Cabinet and validate its delivery <span class="b passed">passed</span></h2>
+<p class="muted">User: admin | attempt 1 | 5.1 s</p>
+<blockquote>SO-003 (admin): Confirm a quotation for 1 x &quot;Large Cabinet&quot;, then validate its delivery. Expected: delivery is Done; the sales line delivered quantity is 1; the order shows as fully delivered.</blockquote>
+
+
+<h3>Preconditions (as normalised)</h3><ul><li>A customer (the business did not name one; Deco Addict is used as in the other scenarios)</li><li>Large Cabinet has at least 1 unit on hand</li></ul>
+<h3>Preconditions and notes</h3><ul><li>Precondition held: product 'Large Cabinet' id 20, list price 320, on hand 500, customer taxes []</li><li>Precondition NOT held: no customer named exactly 'Deco Addict' in this database (Odoo 19 demo data has no such partner). Created/used 'Deco Addict [UAT-20261231-1820]' (res.partner id 49).</li><li>Delivery WH/OUT/00014 state before validation: assigned</li></ul>
+
+<h3>Expected results</h3>
+<table><tr><th>ID</th><th>Kind</th><th>Check (business wording)</th><th>Expected</th><th>Actual</th><th>Status</th><th>Evidence</th></tr>
+<tr><td>E1</td><td>ui</td><td>Delivery status bar shows Done (and picking state = done)<br><span class="muted">"delivery is Done"</span></td><td>Done / done</td><td>status bar &quot;Done&quot;, state=done</td><td><span class="b passed">passed</span></td><td><a href="evidence/SO-003/expect-E1.png"><img class="th" src="evidence/SO-003/expect-E1.png"></a></td></tr><tr><td>E2</td><td>data</td><td>sale.order.line qty_delivered = 1<br><span class="muted">"the sales line delivered quantity is 1"</span></td><td>1.00</td><td>qty_delivered = 1.00</td><td><span class="b passed">passed</span></td><td><a href="evidence/SO-003/expect-E2.png"><img class="th" src="evidence/SO-003/expect-E2.png"></a></td></tr><tr><td>E3</td><td>ui</td><td>Order shows as fully delivered: sale.order delivery_status = 'full' (Fully Delivered), Delivered column on the line shows 1.00<br><span class="muted">"the order shows as fully delivered"</span></td><td>delivery_status = full; Delivered column 1.00</td><td>delivery_status=full; form: (delivery_status not displayed on the order form); Delivered column &quot;1.00&quot;</td><td><span class="b passed">passed</span></td><td><a href="evidence/SO-003/expect-E3.png"><img class="th" src="evidence/SO-003/expect-E3.png"></a></td></tr>
+</table>
+<h3>Steps</h3>
+<div class="steps"><figure><a href="evidence/SO-003/step-01.png"><img src="evidence/SO-003/step-01.png"></a><figcaption><b>1.</b> Open the Sales app (Quotations) and click New <span class="b passed">passed</span> <span class="muted">585 ms</span></figcaption></figure><figure><a href="evidence/SO-003/step-02.png"><img src="evidence/SO-003/step-02.png"></a><figcaption><b>2.</b> Select customer Deco Addict [UAT-20261231-1820] <span class="b passed">passed</span> <span class="muted">652 ms</span></figcaption></figure><figure><a href="evidence/SO-003/step-03.png"><img src="evidence/SO-003/step-03.png"></a><figcaption><b>3.</b> Add a product line: Large Cabinet, quantity 1 <span class="b passed">passed</span> <span class="muted">1346 ms</span></figcaption></figure><figure><a href="evidence/SO-003/step-04.png"><img src="evidence/SO-003/step-04.png"></a><figcaption><b>4.</b> Click Confirm <span class="b passed">passed</span> <span class="muted">353 ms</span></figcaption></figure><figure><a href="evidence/SO-003/step-05.png"><img src="evidence/SO-003/step-05.png"></a><figcaption><b>5.</b> Open the Delivery smart button <span class="b passed">passed</span> <span class="muted">257 ms</span></figcaption></figure><figure><a href="evidence/SO-003/step-06.png"><img src="evidence/SO-003/step-06.png"></a><figcaption><b>6.</b> Click Validate on the delivery <span class="b passed">passed</span> <span class="muted">306 ms</span></figcaption></figure><figure><a href="evidence/SO-003/step-07.png"><img src="evidence/SO-003/step-07.png"></a><figcaption><b>7.</b> Go back to the sales order (breadcrumb) <span class="b passed">passed</span> <span class="muted">400 ms</span></figcaption></figure></div>
+
+
+<h3>Console and network errors</h3><p class="muted">None captured.</p>
+<h3>Records created</h3><ul><li>sale.order #27 S00027</li><li>stock.picking #20 WH/OUT/00014</li></ul>
+</section>
+<section id="SO-004"><h2>SO-004 - Salesman cannot access Sales Settings <span class="b passed">passed</span></h2>
+<p class="muted">User: salesman | attempt 1 | 2.6 s</p>
+<blockquote>SO-004 (salesman = demo user): Open Sales &gt; Configuration &gt; Settings. Expected: the user cannot access the Settings (menu not visible or access refused).</blockquote>
+
+
+<h3>Preconditions (as normalised)</h3><ul><li>User demo (Marc Demo) is a regular sales user</li></ul>
+<h3>Preconditions and notes</h3><ul><li>User groups (as seen by the user): {&quot;base.group_system&quot;:false,&quot;sales_team.group_sale_manager&quot;:false,&quot;sales_team.group_sale_salesman&quot;:true}</li></ul>
+
+<h3>Expected results</h3>
+<table><tr><th>ID</th><th>Kind</th><th>Check (business wording)</th><th>Expected</th><th>Actual</th><th>Status</th><th>Evidence</th></tr>
+<tr><td>E1</td><td>negative</td><td>Sales &gt; Configuration &gt; Settings is not visible, or opening it is refused with an access error; the settings form never opens<br><span class="muted">"the user cannot access the Settings (menu not visible or access refused)"</span></td><td>menu not visible or access refused; settings form not opened; nothing changed</td><td>Sales menus visible: [Orders | To Invoice | Products]; Configuration visible: false; Settings item visible: false; settings form opened: false; error dialog: none; system parameters unchanged: true</td><td><span class="b passed">passed</span></td><td><a href="evidence/SO-004/expect-E1.png"><img class="th" src="evidence/SO-004/expect-E1.png"></a></td></tr>
+</table>
+<h3>Steps</h3>
+<div class="steps"><figure><a href="evidence/SO-004/step-01.png"><img src="evidence/SO-004/step-01.png"></a><figcaption><b>1.</b> Open the Sales app <span class="b passed">passed</span> <span class="muted">437 ms</span></figcaption></figure><figure><a href="evidence/SO-004/step-02.png"><img src="evidence/SO-004/step-02.png"></a><figcaption><b>2.</b> Open Configuration &gt; Settings (expected to be impossible) <span class="b passed">passed</span> <span class="muted">6 ms</span></figcaption></figure></div>
+
+
+<h3>Console and network errors</h3><p class="muted">None captured.</p>
+
+</section>
+<section id="SO-005"><h2>SO-005 - Create and confirm a quotation (vague expectation) <span class="b needs_clarification">needs clarification</span></h2>
+<p class="muted">User: admin | attempt 1 | 3.8 s</p>
+<blockquote>SO-005 (admin): Create and confirm a quotation for &quot;Deco Addict&quot;. Expected: &quot;the system works correctly and the order is processed quickly&quot;.</blockquote>
+<p><b>Why:</b> E1: the system works correctly and the order is processed quickly</p>
+
+<h3>Preconditions (as normalised)</h3><ul><li>Customer 'Deco Addict' exists</li><li>A product to sell (the business did not name one; Large Cabinet x1 is used)</li></ul>
+<h3>Preconditions and notes</h3><ul><li>Precondition held: product 'Large Cabinet' id 20, list price 320, on hand 499, customer taxes []</li><li>Precondition NOT held: no customer named exactly 'Deco Addict' in this database (Odoo 19 demo data has no such partner). Created/used 'Deco Addict [UAT-20261231-1820]' (res.partner id 49).</li></ul>
+<h3>Clarification needed</h3><ul><li><b>E1</b> the system works correctly and the order is processed quickly<br><i>Proposed precise version: (a) after Confirm the status bar shows Sales Order, (b) no error dialog, console error or failed RPC during the scenario, (c) the Confirm click completes in under N seconds (for example 5 s) on this environment.</i></li></ul>
+<h3>Expected results</h3>
+<table><tr><th>ID</th><th>Kind</th><th>Check (business wording)</th><th>Expected</th><th>Actual</th><th>Status</th><th>Evidence</th></tr>
+<tr><td>E1</td><td>ui</td><td>the system works correctly and the order is processed quickly<br><span class="muted">"the system works correctly and the order is processed quickly"</span></td><td>(no measurable criterion)</td><td>Observed: status bar &quot;Sales Order&quot;; Confirm took 341 ms; 0 error dialog(s), 0 console error(s), 0 failed RPC(s). Not judged pass/fail.</td><td><span class="b needs_clarification">needs clarification</span></td><td><a href="evidence/SO-005/expect-E1.png"><img class="th" src="evidence/SO-005/expect-E1.png"></a></td></tr>
+</table>
+<h3>Steps</h3>
+<div class="steps"><figure><a href="evidence/SO-005/step-01.png"><img src="evidence/SO-005/step-01.png"></a><figcaption><b>1.</b> Open the Sales app (Quotations) and click New <span class="b passed">passed</span> <span class="muted">652 ms</span></figcaption></figure><figure><a href="evidence/SO-005/step-02.png"><img src="evidence/SO-005/step-02.png"></a><figcaption><b>2.</b> Select customer Deco Addict [UAT-20261231-1820] <span class="b passed">passed</span> <span class="muted">661 ms</span></figcaption></figure><figure><a href="evidence/SO-005/step-03.png"><img src="evidence/SO-005/step-03.png"></a><figcaption><b>3.</b> Add a product line: Large Cabinet, quantity 1 <span class="b passed">passed</span> <span class="muted">1332 ms</span></figcaption></figure><figure><a href="evidence/SO-005/step-04.png"><img src="evidence/SO-005/step-04.png"></a><figcaption><b>4.</b> Click Confirm <span class="b passed">passed</span> <span class="muted">348 ms</span></figcaption></figure></div>
+
+
+<h3>Console and network errors</h3><p class="muted">None captured.</p>
+<h3>Records created</h3><ul><li>sale.order #28 S00028</li></ul>
+</section>
+<script>
+document.querySelector('#t th[data-sort]').onclick=function(){const tb=document.querySelector('#t tbody');const asc=this.dataset.asc!=='1';this.dataset.asc=asc?'1':'0';[...tb.rows].sort((a,b)=>(a.dataset.order-b.dataset.order)*(asc?1:-1)).forEach(r=>tb.appendChild(r));};
+</script></body></html>

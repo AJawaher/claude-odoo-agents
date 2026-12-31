@@ -1,0 +1,6 @@
+product_id,location_id/id,inventory_quantity
+0001,stock.stock_location_stock,120
+0002,stock.stock_location_stock,450
+0003,stock.stock_location_stock,1200
+0004,stock.stock_location_stock,35
+0009,stock.stock_location_stock,300

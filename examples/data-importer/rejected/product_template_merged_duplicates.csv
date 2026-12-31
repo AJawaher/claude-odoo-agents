@@ -1,0 +1,2 @@
+source,row,ref,into_row,rule,differences
+Articles,6,0002,3,same reference (first occurrence kept),"name: kept 'Disjoncteur 16A', dropped 'Disjoncteur 16 A'; stock: kept 450.0, dropped None"

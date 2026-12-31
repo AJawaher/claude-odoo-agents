@@ -1,0 +1,109 @@
+{
+ "db": "imp_demo_test",
+ "files": [
+  {
+   "file": "01_product_category.csv",
+   "model": "product.category",
+   "dryrun_errors": [],
+   "rows": 4,
+   "ids": 4,
+   "messages": [],
+   "created": {
+    "product.category": 4,
+    "ir.model.data": 4
+   },
+   "status": "ok"
+  },
+  {
+   "file": "02_res_partner_companies.csv",
+   "model": "res.partner",
+   "dryrun_errors": [],
+   "rows": 9,
+   "ids": 9,
+   "messages": [],
+   "created": {
+    "res.partner": 9,
+    "ir.model.data": 9
+   },
+   "status": "ok"
+  },
+  {
+   "file": "03_res_partner_contacts.csv",
+   "model": "res.partner",
+   "dryrun_errors": [],
+   "rows": 2,
+   "ids": 2,
+   "messages": [],
+   "created": {
+    "res.partner": 2,
+    "ir.model.data": 2
+   },
+   "status": "ok"
+  },
+  {
+   "file": "04_product_template.csv",
+   "model": "product.template",
+   "dryrun_errors": [],
+   "rows": 9,
+   "ids": 9,
+   "messages": [],
+   "created": {
+    "product.template": 4,
+    "product.product": 4,
+    "ir.model.data": 4
+   },
+   "status": "ok"
+  },
+  {
+   "file": "05_product_pricelist.csv",
+   "model": "product.pricelist",
+   "dryrun_errors": [],
+   "rows": 1,
+   "ids": 1,
+   "messages": [],
+   "created": {
+    "product.pricelist": 1,
+    "ir.model.data": 1
+   },
+   "status": "ok"
+  },
+  {
+   "file": "06_product_pricelist_item.csv",
+   "model": "product.pricelist.item",
+   "dryrun_errors": [],
+   "rows": 4,
+   "ids": 4,
+   "messages": [],
+   "created": {
+    "product.pricelist.item": 4,
+    "ir.model.data": 4
+   },
+   "status": "ok"
+  },
+  {
+   "file": "07_stock_quant_opening.csv",
+   "model": "stock.quant",
+   "dryrun_errors": [],
+   "applied": 5,
+   "unchanged_cleared": 0,
+   "rows": 5,
+   "ids": 5,
+   "messages": [],
+   "created": {
+    "stock.move": 5
+   },
+   "status": "ok"
+  }
+ ],
+ "created_total": {
+  "product.category": 4,
+  "res.partner": 11,
+  "product.template": 4,
+  "product.product": 4,
+  "product.pricelist": 1,
+  "product.pricelist.item": 4,
+  "stock.quant": 0,
+  "stock.move": 5,
+  "ir.model.data": 24
+ }
+}

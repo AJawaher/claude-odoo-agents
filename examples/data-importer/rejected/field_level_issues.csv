@@ -1,0 +1,46 @@
+source,row,key,field,raw_value,action
+Clients,4,C00101,Plafond Crédit,"5 000,000","decimal comma, space thousands separator -> 5000.000"
+Clients,5,C00102,Raison Sociale,  beta distribution  ,leading/trailing/double spaces trimmed
+Clients,5,C00102,Raison Sociale,  beta distribution  ,all-lowercase name title-cased -> 'Beta Distribution'
+Clients,5,C00102,Type,societe,normalised to 'company'
+Clients,5,C00102,Pays,TN,mapped to TN
+Clients,5,C00102,Email,ventes@beta-distrib.example ,trimmed/lower-cased
+Clients,5,C00102,Tél,71000102,normalised to +216 XX XXX XXX -> +216 71 000 102
+Clients,5,C00102,Ville,SFAX,all-caps city title-cased
+Clients,5,C00102,Date Création,2020-07-01,ISO format -> 2020-07-01
+Clients,6,C00103,Pays,Tunisia,mapped to TN
+Clients,6,C00103,Email,gamma@@services.example,"invalid email 'g***@services.example': not imported, kept in Notes"
+Clients,6,C00103,Tél,(+216) 98-000-103,normalised to +216 XX XXX XXX -> +216 98 000 103
+Clients,6,C00103,Date Création,43831,Excel serial number 43831 converted -> 2020-01-01
+Clients,6,C00103,Plafond Crédit,"3,500.00",thousands separator removed -> 3500.000
+Clients,7,C00104,Tél,+21671000101,normalised to +216 XX XXX XXX -> +216 71 000 101
+Clients,9,C00106,Date Création,01/02/2021,01/02/2021 is valid as dd/mm and mm/dd: not interpreted
+Clients,12,C00107,Email,zeta.batiment.example,"invalid email 'ze***': not imported, kept in Notes"
+Clients,12,C00107,Tél,71 000 107,normalised to +216 XX XXX XXX -> +216 71 000 107
+Clients,12,C00107,Plafond Crédit,8 000,space thousands separator -> 8000.000
+Clients,13,C00108,Raison Sociale,Ã‰ta Fournitures,encoding artifact repaired ('Ã‰ta Fournitures' -> 'Éta Fournitures')
+Clients,13,C00108,Tél,71000108,normalised to +216 XX XXX XXX -> +216 71 000 108
+Clients,13,C00108,Date Création,05/06/2023,05/06/2023 is valid as dd/mm and mm/dd: not interpreted
+Clients,15,C00109,Plafond Crédit,"10 000,000","decimal comma, space thousands separator -> 10000.000"
+Clients,16,C00110,Date Création,07/13/2025,"07/13/2025 only valid as mm/dd/yyyy (US format), read as month/day -> 2025-07-13"
+Articles,2,0001,Unité,Rouleau,mapped to product_uom_unit (no matching Odoo UoM)
+Articles,2,0001,Prix Vente HT,"89,500",decimal comma -> 89.500
+Articles,3,0002,Prix Vente HT,12.750,"'.' followed by 3 digits read as decimal point (TND millimes), not as thousands separator -> 12.750"
+Articles,3,0002,Coût,"8,9",decimal comma -> 8.900
+Articles,4,0003,Type,stockable,case normalised
+Articles,4,0003,Unité,pce,mapped to product_uom_unit (no matching Odoo UoM)
+Articles,4,0003,Prix Vente HT,"4,200",decimal comma -> 4.200
+Articles,4,0003,TVA,19,read as 19%
+Articles,4,0003,Stock Initial,1 200,space thousands separator -> 1200
+Articles,5,0004,Prix Vente HT,,EMPTY sales price: imported as 0.000 (open question)
+Articles,8,0006,Unité,Seau,mapped to product_uom_unit (no matching Odoo UoM)
+Articles,8,0006,Prix Vente HT,"120,000",decimal comma -> 120.000
+Articles,10,0008,Unité,Boîte,mapped to product_uom_unit (no matching Odoo UoM)
+Articles,10,0008,Prix Vente HT,"18,9",decimal comma -> 18.900
+Articles,11,0009,Prix Vente HT,6.500,"'.' followed by 3 digits read as decimal point (TND millimes), not as thousands separator -> 6.500"
+Articles,"2,3,6,9,11",,Famille,Electricité / Électricité,unified as category 'Électricité'
+Articles,9,0007,Stock Initial,0,zero stock: no inventory line needed
+tarifs_revendeurs.csv,2,0001,Prix,"82,000",decimal comma -> 82.000
+tarifs_revendeurs.csv,3,0002,Prix,"11,500",decimal comma -> 11.500
+tarifs_revendeurs.csv,4,0003,Prix,"3,900",decimal comma -> 3.900
+tarifs_revendeurs.csv,6,0009,Prix,"5,900",decimal comma -> 5.900
